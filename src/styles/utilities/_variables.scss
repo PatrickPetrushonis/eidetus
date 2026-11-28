@@ -1,0 +1,33 @@
+// Colors accessible via nested maps
+$color-map: (
+    primary: (
+        light   : #4885fd,
+        mid     : #357cac,
+        dark    : #51a6af
+    ),
+    secondary: (
+        mid     : #c1c5ae
+    ),
+    gray: (
+        light   : #eaeaea,
+        mid     : #32342e,
+        jet     : #2e2e29
+    )
+);
+
+// Media query upper sizes
+$mobile-screen: 480px;
+$small-screen: 768px;
+$medium-screen: 1024px;
+$large-screen: 1366px;
+
+// Fonts
+$default-font: 'Oxygen', sans-serif;
+$header-font: Georgia, 'Times New Roman', serif;
+
+// Vertical indices
+$banner-container: 1000;
+$banner-canvas: -1;
+$banner-particle: 1002;
+$section-before: 1009;
+$header-container: 1010;
