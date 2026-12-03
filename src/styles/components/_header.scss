@@ -1,31 +1,38 @@
 @use '../utilities' as *;
 
+// Header bar: a fixed brand bar, identical in both themes.
+// Script-toggled: .header-container--slim on .header-container (set by
+// Header.tsx). .fixed is written into the markup by Header.tsx.
 .header-container {
   position: fixed;
-  top: -65px;
-  width: 100%;
-
-  overflow: hidden;
-  z-index: $header-container;
+  top: -$header-height-mobile;
+  background-color: color(primary, dark);
+  border-bottom: 1px solid color(primary, mid);
   opacity: 0;
-  
-  background-color: color(gray, jet);
-  border-bottom: 1px solid color(gray, mid);
-  transition: all 0.3s ease-out;
+  overflow: hidden;
+  transition: $transition;
+  visibility: hidden;
+  width: 100%;
+  z-index: $header-container;
 
   &.fixed {
     top: 0;
     opacity: 1;
+    visibility: visible;
   }
 
   .button {
-    margin: 11px 0;
+    border: none;
+    border-radius: 0;
     font-weight: 700;
+    margin: $space-sm 0;
   }
+
+  :focus-visible { outline-color: color(gray, light); }
 }
 
 .header-container--slim {
-  @include breakpoint($small-screen) { 
+  @include breakpoint($small-screen) {
     .button {
       margin: 0;
     }
@@ -33,90 +40,14 @@
 }
 
 .header-controls {
+  height: auto;
   margin: 0 auto;
   max-width: $large-screen;
-  height: auto;
-  overflow: hidden; 
+  overflow: hidden;
 
   .header-logo {
-    margin: 0 0 0 22px;
     float: left;
+    line-height: 33px;
+    margin: 0 0 0 $space-md;
   }
-}
-
-.header-controls ul {
-  margin: 0;
-  padding: 0 11px;
-  display: none;
-  width: auto;
-  height: auto;
-  float: right;
-  line-height: 33px;
-  list-style: none;
-
-  &.show-nav {
-    margin: 0 0 22px;
-    width: 100%;
-    display: block;
-
-    li { 
-      float: none; 
-      text-align: right;
-    }
-  }
-
-  li {
-    padding: 0 22px 0 0;
-    float: left;
-  }
-
-  @include breakpoint($small-screen) { display: block; }
-}
-
-.header-controls__nav-toggle {
-  margin: 20px 22px;
-  position: relative;
-  width: 28px;
-  height: 24px;
-  float: right;
-
-  input[type="checkbox"] {
-    margin: 0;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    z-index: 1;
-    cursor: pointer;
-
-    &:checked + span {
-      background: transparent;
-
-      &:before { transform: rotate(-45deg) translate(-4px, 12px); }
-      &:after { transform: rotate(45deg) translate(-1px, -8px); }
-    }
-  }
-
-  @include breakpoint($small-screen) { display: none; }
-}
-
-.nav-icon {
-  position: absolute;
-  top: 9.5px;
-  width: 100%;
-  height: 5px;
-  background: color(gray, light);    
-
-  &:before, 
-  &:after {
-    position: absolute;    
-    width: 100%;
-    height: 5px;
-    content: "";
-    background: color(gray, light);
-    transition: all 0.3s ease-out;
-  }
-
-  &:before { top: -9px; }
-  &:after { top: 9px; }
 }

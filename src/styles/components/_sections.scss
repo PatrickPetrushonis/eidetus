@@ -1,0 +1,15 @@
+@use '../utilities' as *;
+
+.section__content {
+  margin: 0 auto;
+  max-width: $large-screen;
+  padding: $space-sm $space-md;
+
+  @include breakpoint($small-screen) {
+    padding: $space-md;
+  }
+}
+
+.section__title {
+  text-align: center;
+}

@@ -1,33 +1,53 @@
-// Colors accessible via nested maps
+// Brand palette. Theme roles (surface, text, border, ...) map these
+// tokens to light and dark values in _themes.scss.
 $color-map: (
-    primary: (
-        light   : #4885fd,
-        mid     : #357cac,
-        dark    : #51a6af
-    ),
-    secondary: (
-        mid     : #c1c5ae
-    ),
-    gray: (
-        light   : #eaeaea,
-        mid     : #32342e,
-        jet     : #2e2e29
-    )
+  primary: (
+    light: #009bff,
+    mild: #006cb2,
+    mid: #005d99,
+    dark: #002e4c
+  ),
+  gray: (
+    light: #f5f5f5,
+    mild: #bdbdbd,
+    mid: #616161,
+    dark: #424242,
+    jet: #212121
+  )
 );
 
-// Media query upper sizes
-$mobile-screen: 480px;
+// Site roles: theme roles beyond the core nine, one `role group tone`
+// entry each. _themes.scss emits a custom property per entry in both themes.
+$site-roles-light: ();
+$site-roles-dark: ();
+
+// Media query lower bounds (mobile first)
 $small-screen: 768px;
 $medium-screen: 1024px;
 $large-screen: 1366px;
 
-// Fonts
-$default-font: 'Oxygen', sans-serif;
-$header-font: Georgia, 'Times New Roman', serif;
+// Font
+$font-family: 'Oxygen', sans-serif;
+
+// Spacing scale
+$space-xs: 5.5px;
+$space-sm: 11px;
+$space-md: 22px;
+$space-lg: 44px;
+
+// Fixed-bar geometry. The header is 61px tall at >=768px and 65px tall
+// below it (set by the theme toggle); the footer is 55px.
+$header-height: 61px;
+$header-height-mobile: 65px;
+$footer-height: 55px;
+$return-top-offset: $footer-height + $space-sm;
+
+// Motion
+$transition: all 0.3s ease-out;
+
+// Grid
+$grid-columns: 12;
+$grid-gutter: $space-md;
 
 // Vertical indices
-$banner-container: 1000;
-$banner-canvas: -1;
-$banner-particle: 1002;
-$section-before: 1009;
 $header-container: 1010;

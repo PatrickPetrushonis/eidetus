@@ -2,74 +2,35 @@
 @use 'variables' as *;
 
 .mobile-only {
-	@include breakpoint($small-screen) { display: none; }
+  @include breakpoint($small-screen) { display: none; }
 }
 
 .hide-on-mobile {
-	display: none;
+  display: none;
 
-	@include breakpoint($small-screen) { display: block; }
+  @include breakpoint($small-screen) { display: block; }
 }
 
 .hide-on-mobile__inline {
-	display: none;
+  display: none;
 
-	@include breakpoint($small-screen) { display: inline-block; }
+  @include breakpoint($small-screen) { display: inline-block; }
 }
 
 .hide {
-	opacity: 0;
-	visibility: hidden;
-	display: none;
-}
-
-.display--block {
-	display: block;
-}
-
-.display--inline {
-	display: inline
-}
-
-.display--inline-block {
-	display: inline-block;
+  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .center {
-	margin-right: auto !important;
-	margin-left: auto !important;
-	display: block !important;
-	text-align: center !important;
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
 }
 
-.marg-top-0 { 
-	margin-top: 0 !important; 
-}
-
-.marg-bottom-0 { 
-	margin-bottom: 0 !important; 
-}
-
-.marg-left-0 { 
-	margin-left: 0 !important; 
-}
-
-.marg-right-0 { 
-	margin-right: 0 !important; 
-}
-
-.pad-top-0 { 
-	padding-top: 0 !important; 
-}
-
-.pad-bottom-0 { 
-	padding-bottom: 0 !important; 
-}
-
-.pad-left-0 { 
-	padding-left: 0 !important; 
-}
-
-.pad-right-0 { 
-	padding-right: 0 !important; 
+@each $side in top, right, bottom, left {
+  .marg-#{$side}-0 { margin-#{$side}: 0 !important; }
+  .pad-#{$side}-0 { padding-#{$side}: 0 !important; }
 }

@@ -1,55 +1,36 @@
 @use '../utilities' as *;
 
 .footer-container {
-   position: absolute;
-   bottom: 0;
-   left: 0;
-   width: 100%;
-   min-height: 55px;
-   background-color: color(gray, jet);
-   border-top: 1px solid color(gray, mid);
-   
-   .footer-controls {
-      margin: 0 auto;
-      position: relative;
-      max-width: $large-screen;
-      height: auto;
-      text-align: left;
-      
-      @include breakpoint($small-screen) { text-align: center; }
-   }
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: color(primary, dark);
+  min-height: $footer-height;
+  width: 100%;
 
-   .footer-signature {
-      margin: 11px;
-      display: inline-block;
-      color: color(gray, light);
-      font-weight: 400;
-      font-size: 12px;
-      line-height: 16px;
+  :focus-visible { outline-color: color(gray, light); }
 
-      @include breakpoint($small-screen) { 
-         margin: 0;
-         line-height: 55px; 
-         text-align: center;
-      }
-   }  
-}
+  .footer-controls {
+    position: relative;
+    height: auto;
+    margin: 0 auto;
+    max-width: $large-screen;
+    text-align: left;
 
-.social-icon__container {
-   position: absolute;
-   top: 0;
-   right: 0;
-   padding: 0 11px;
-   width: auto;
-   height: auto;
-   float: right;
-   line-height: 55px;
-   list-style: none;
-   
-   .social-icon {
-      padding: 0 8px;
-      float: left;
-      
-      .social-linkedin { @include social-icon('linkedin'); }
-   }
+    @include breakpoint($small-screen) { text-align: center; }
+  }
+
+  .footer-signature {
+    color: color(gray, light);
+    display: inline-block;
+    font-size: 12px;
+    line-height: 16px;
+    margin: $space-sm;
+
+    @include breakpoint($small-screen) {
+      line-height: $footer-height;
+      margin: 0;
+      text-align: center;
+    }
+  }
 }

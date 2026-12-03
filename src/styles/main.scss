@@ -1,9 +1,13 @@
-@use 'components/header';
-@use 'components/footer';
-@use 'components/layout';
-@use 'components/main';
+@use 'utilities/themes';
 
-@use 'pages/buttons';
-@use 'pages/sections';
+@use 'base/base';
+@use 'base/app-root';
+@use 'base/grid';
+
+@use 'components/header';
+@use 'components/theme-toggle';
+@use 'components/footer';
+@use 'components/buttons';
+@use 'components/sections';
 
 @use 'utilities/helpers';
