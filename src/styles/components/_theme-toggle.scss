@@ -22,7 +22,7 @@
   transition: $transition;
   width: 40px;
 
-  &:hover { background-color: color(primary, mild); }
+  &:hover { background-color: color(primary, mid); }
 
   @include breakpoint($small-screen) {
     height: 38px;

@@ -1,6 +1,10 @@
 @use '../utilities' as *;
 
 .button {
+  background-color: color(primary, mid);
+  border: 2px solid color(gray, light);
+  border-radius: 30px;
+  box-shadow: 0 0 4px 0 color(primary, light);
   color: color(gray, light);
   display: inline-block;
   font-size: 16px;
@@ -10,11 +14,14 @@
   padding: $space-sm;
   text-align: center;
   text-decoration: none;
+  text-shadow: 0 0 0 $text-shadow-button;
   transition: $transition;
 
   &:hover {
-    background-color: color(primary, mild);
+    border: 2px solid color(primary, light);
+    box-shadow: 1px 1px 2px 0 $inset-shadow inset;
     text-decoration: none;
+    text-shadow: 0 0 1px color(gray, light);
   }
 }
 
@@ -26,9 +33,9 @@
   position: fixed;
   right: $space-sm;
   bottom: $return-top-offset;
-  background-color: theme(fill-strong);
+  background-color: color(gray, jet);
   border-radius: 50%;
-  color: color(gray, light);
+  color: color(mono, paper);
   height: 44px;
   line-height: 44px;
   opacity: 0;

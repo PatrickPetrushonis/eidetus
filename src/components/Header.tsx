@@ -3,10 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { useScrolledPast } from '../hooks/useScrolledPast';
 import { scrollToTop } from '../utils/scroll';
+import { THEME_TOGGLE } from '../utils/theme';
 import { ThemeToggle } from './ThemeToggle';
 
 // Fixed brand bar. .header-container--slim is set past 100px of scroll.
 // The logo scrolls to the top on the home page and links home elsewhere.
+// ThemeToggle renders only when THEME_TOGGLE is on (utils/theme.ts).
 export function Header() {
   const slim = useScrolledPast(100);
   const isHomePage = useLocation().pathname === '/';
@@ -34,7 +36,7 @@ export function Header() {
           )}
         </div>
 
-        <ThemeToggle />
+        {THEME_TOGGLE && <ThemeToggle />}
       </div>
     </div>
   );

@@ -1,5 +1,14 @@
 @use '../utilities' as *;
 
+.section__container {
+  margin: 0 auto;
+  padding: 0 0 $space-sm;
+
+  @include breakpoint($small-screen) {
+    padding: 0 0 $space-lg;
+  }
+}
+
 .section__content {
   margin: 0 auto;
   max-width: $large-screen;
@@ -7,6 +16,23 @@
 
   @include breakpoint($small-screen) {
     padding: $space-md;
+  }
+}
+
+// The "Under Construction" circle. It follows .section__content on the same
+// element, so its padding and size win by source order.
+.section__content--construction {
+  background-color: color(gray, jet);
+  border: 2px solid color(primary, light);
+  border-radius: 50%;
+  box-shadow: -2px -2px 4px 0 $inset-shadow inset;
+  color: color(gray, light);
+  height: 300px;
+  padding: $space-md;
+  width: 300px;
+
+  h1 {
+    color: color(primary, light);
   }
 }
 

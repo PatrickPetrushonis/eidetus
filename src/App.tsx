@@ -21,10 +21,12 @@ function App() {
         {/* 404 page */}
         <Route path="*" element={
           <Layout pagename="Page Not Found">
-            <PageSection>
-              <h1>404 - Page Not Found</h1>
-              <p>The page you're looking for doesn't exist.</p>
-            </PageSection>
+            <div className="content">
+              <PageSection>
+                <h1>404 - Page Not Found</h1>
+                <p>The page you're looking for doesn't exist.</p>
+              </PageSection>
+            </div>
           </Layout>
         } />
       </Routes>

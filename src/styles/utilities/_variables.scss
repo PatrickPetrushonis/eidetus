@@ -1,18 +1,31 @@
-// Brand palette. Theme roles (surface, text, border, ...) map these
-// tokens to light and dark values in _themes.scss.
+@use 'sass:color';
+@use 'sass:map';
+
+// Palette. Every value is the site's original color: `primary` light, mid and
+// dark, `secondary` mid, `gray` light, mid and jet, `mono` paper (the white
+// the return-to-top arrow was set in). _themes.scss also reads `primary`
+// mild and `gray` mild and dark for the theme roles; the site's pages never
+// show those three tones, so each is a value chosen to meet the role's
+// contrast threshold (3.6.6).
 $color-map: (
   primary: (
-    light: #009bff,
-    mild: #006cb2,
-    mid: #005d99,
-    dark: #002e4c
+    light: #4885fd,
+    mild: #254fb5,
+    mid: #357cac,
+    dark: #51a6af
+  ),
+  secondary: (
+    mid: #c1c5ae
   ),
   gray: (
-    light: #f5f5f5,
-    mild: #bdbdbd,
-    mid: #616161,
-    dark: #424242,
-    jet: #212121
+    light: #eaeaea,
+    mild: #b3b5ad,
+    mid: #32342e,
+    dark: #4a4c44,
+    jet: #2e2e29
+  ),
+  mono: (
+    paper: #ffffff
   )
 );
 
@@ -21,13 +34,22 @@ $color-map: (
 $site-roles-light: ();
 $site-roles-dark: ();
 
+// Translucent tone: the inset shadow of the button hover and the circle.
+$inset-shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
+
+// Translucent tones: the text shadow of body text elements (the original
+// gray `jet` at 0.5) and of the button (gray `light` at 0.2).
+$text-shadow-soft: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
+$text-shadow-button: color.change(map.get(map.get($color-map, gray), light), $alpha: 0.2);
+
 // Media query lower bounds (mobile first)
 $small-screen: 768px;
 $medium-screen: 1024px;
 $large-screen: 1366px;
 
-// Font
+// Fonts
 $font-family: 'Oxygen', sans-serif;
+$heading-font: Georgia, 'Times New Roman', serif;
 
 // Spacing scale
 $space-xs: 5.5px;
@@ -35,9 +57,12 @@ $space-sm: 11px;
 $space-md: 22px;
 $space-lg: 44px;
 
-// Fixed-bar geometry. The header is 61px tall at >=768px and 65px tall
-// below it (set by the theme toggle); the footer is 55px.
-$header-height: 61px;
+// Fixed-bar geometry. The header is 65px tall: the logo button (16px line
+// + 2 x 11px padding + 2 x 2px border = 42px) + 2 x 11px margins + the 1px
+// border, and the theme toggle (40px + 2 x 12px + the border) matches it;
+// the footer is 55px. The header is fixed, so $header-height is 0: the shared
+// page shell reserves no top padding.
+$header-height: 0;
 $header-height-mobile: 65px;
 $footer-height: 55px;
 $return-top-offset: $footer-height + $space-sm;

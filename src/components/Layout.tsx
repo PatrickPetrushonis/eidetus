@@ -26,7 +26,7 @@ export function Layout({ pagename, children }: LayoutProps) {
         <div id="section-top" className="main-content">
           <Header />
 
-          <div className="content">{children}</div>
+          {children}
 
           <ScrollToTop />
 
@@ -38,7 +38,7 @@ export function Layout({ pagename, children }: LayoutProps) {
           height below the content. It is a stylesheet rule, not an inline
           style on #section-top. */}
       {footerHeight > 0 && (
-        <style id="footer-padding-style">{`#section-top { padding-bottom: ${footerHeight}px; }`}</style>
+        <style id="footer-padding-style">{`#section-top { padding-bottom: ${footerHeight}px; } #section-top .content { min-height: calc(100vh - ${footerHeight}px); }`}</style>
       )}
     </>
   );

@@ -4,6 +4,8 @@
 @use 'base/app-root';
 @use 'base/grid';
 
+@use 'components/typography';
+@use 'components/page';
 @use 'components/header';
 @use 'components/theme-toggle';
 @use 'components/footer';
