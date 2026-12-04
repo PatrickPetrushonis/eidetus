@@ -27,8 +27,8 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _header.scss  _theme-toggle.scss  _footer.scss
-    └── _buttons.scss  _sections.scss
+    ├── _typography.scss  _page.scss  _header.scss  _theme-toggle.scss
+    └── _footer.scss  _buttons.scss  _sections.scss
 ```
 
 ## 1.4 Reference site
@@ -38,16 +38,17 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | Partial | Relation to the base site |
 |---|---|
 | `utilities/_functions`, `_helpers`, `_index`, `_mixins` | identical |
-| `utilities/_variables` | differs: no `$prose-*` tokens |
+| `utilities/_variables` | differs: no `$prose-*` tokens; the site's own palette and `$heading-font` |
 | `utilities/_themes` | identical |
 | `base/_base` | identical |
 | `base/_app-root` | new here |
 | `base/_grid` | identical |
-| `components/_header` | differs: no `.header-controls__nav-toggle`, `.nav-icon`, or list rules; comments |
+| `components/_header` | differs: no `.header-controls__nav-toggle`, `.nav-icon`, or list rules; the site's colors; comments |
 | `components/_theme-toggle` | differs: comments; right margin `$space-md` below `$small-screen` |
-| `components/_buttons` | differs in comments only (file names of the scripts) |
-| `components/_footer` | differs: no `.social-icon*` |
-| `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule |
+| `components/_buttons` | differs: the site's pill button and its colors; comments |
+| `components/_footer` | differs: no `.social-icon*`; the site's colors |
+| `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule; the construction circle |
+| `components/_page`, `components/_typography` | new here |
 | `main.scss` | differs: loads this repository's partials |
 | `_about`, `_projects`, `_prose` | base site only |
 
@@ -57,57 +58,60 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`mid`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `mono` (`paper`) |
+| Translucent tones | `$inset-shadow`, `$text-shadow-soft`, `$text-shadow-button` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
-| Font | `$font-family` |
+| Fonts | `$font-family`, `$heading-font` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 61px, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 | Layering | `$header-container` (z-index) |
 
 ## 2.3 Derived values
 
-`$header-height` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding = 38px) + 2 × `$space-sm` margins + the 1px border. `$header-height-mobile` equals the theme toggle (40px) + 2 × 12px margins + the border. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
+`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. `$header-height-mobile` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px; the theme toggle (40px + 2 × 12px margins + the border) is also 65px. From `$small-screen` up, `.header-container--slim` removes the button's margins and the bar is 43px. A change to `.button` padding, border, line-height, or header margins updates the matching token in the same change. `.content` is `100vh` less `$footer-height`: the footer reserved below it (§12.1) brings the page to `100vh`, so the circle is centered in the view.
 
 The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); it is not a constant. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, anything inside them, and the brand fills `.button`.
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient) and `.section__content--construction`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons and the circle are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color()` of the original jet, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
 
 ## 3.2 Roles
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background | gray-light `#f5f5f5` | gray-jet `#212121` |
-| `text` | Body text | gray-jet `#212121` | gray-light `#f5f5f5` |
-| `text-muted` | Secondary text | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `link` | Link text | primary-mild `#006cb2` | primary-light `#009bff` |
-| `focus` | Focus outline | primary-mild `#006cb2` | primary-light `#009bff` |
-| `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
-| `border-subtle` | Dividers, card and panel borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
-| `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `fill-strong` | Solid fills (return-to-top circle) | gray-jet `#212121` | gray-mid `#616161` |
+| `surface` | Page background (the page itself is the gradient in `_page.scss`) | gray-light `#eaeaea` | gray-jet `#2e2e29` |
+| `text` | Body text | gray-jet `#2e2e29` | gray-light `#eaeaea` |
+| `text-muted` | Secondary text | gray-mid `#32342e` | gray-mild `#b3b5ad` |
+| `link` | Link text | primary-mild `#254fb5` | primary-light `#4885fd` |
+| `focus` | Focus outline | primary-mild `#254fb5` | primary-light `#4885fd` |
+| `border` | Structural lines | gray-mid `#32342e` | gray-mid `#32342e` |
+| `border-subtle` | Dividers, card and panel borders | gray-mild `#b3b5ad` | gray-dark `#4a4c44` |
+| `border-strong` | Borders that signal state | gray-mid `#32342e` | gray-mild `#b3b5ad` |
+| `fill-strong` | Solid fills | gray-jet `#2e2e29` | gray-mid `#32342e` |
+
+The dark column is the site's original colors: `text` is the original text `#eaeaea`, `link` the original link `#4885fd`. `primary-mild`, `gray-mild` and `gray-dark` are role tones the pages never show.
 
 ## 3.4 Theme mechanics
 
-An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`).
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.ts` (and `TOGGLE` in the `index.html` script) is `false`, so the site shows only in `DEFAULT_THEME` (`dark`, the site's original colors) and `Header.tsx` does not render `ThemeToggle.tsx`. With the flag `true` the component flips `data-theme` through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`), flag and default.
 
 ## 3.5 Contrast
 
-**3.5.1** Each role meets its threshold against `surface` in both themes:
+**3.5.1** Each role meets its threshold against `surface` in both themes, except the exempt roles below:
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.09 | 14.77, 8.57, 5.47 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 5.09, 5.68, 14.77 | 5.47, 8.57, **2.60** |
-| `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
+| `text`, `text-muted`, `link` | 4.5 | 11.34, 10.48, 6.09 | 11.34, 6.58, **3.93** |
+| `focus`, `border-strong`, `fill-strong` | 3 | 6.09, 10.48, 11.34 | 3.93, 6.58, **1.08** |
+| `border`, `border-subtle` | none (structural) | 10.48, 1.72 | 1.08, 1.56 |
 
-Light text on the brand bar (`#f5f5f5` on `#002e4c`) is 12.88:1.
+The site's colors are its original colors (3.6) except the header button's fill, which is the header's own `gray` `jet` (`#2e2e29`), set by request on 2026-12-03; the rest is measured, not fitted: `#eaeaea` on the button fill `#357cac` is 3.77:1, the heading `#4885fd` on the circle `#2e2e29` is 3.93:1, and `#eaeaea` on the bars and the circle `#2e2e29` is 11.34:1. The page text `#eaeaea` is 1.47:1 on the top of the gradient (`#c1c5ae`) and 10.48:1 on its bottom (`#32342e`); the checker reads roles only, so these are a visual review.
 
-Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. Only `.button__return-top` uses `fill-strong`. The arrow icon's contrast against the fill is set in `icon-arrow-up.svg`, which the checker does not read.
+Exempt roles, listed in §15.9: dark `link` (3.93:1 against `surface`, the original link color) and dark `fill-strong` (1.08:1). A link keeps its bold weight and underlines on hover; no rule uses `fill-strong`.
 
 ## 4.3 Image mixins
 
@@ -155,7 +159,7 @@ None. No component expands or switches content.
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`Layout.tsx`). The page-section component is `PageSection` (`PageSection.tsx`), rendering `.section__container > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height. Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`Layout.tsx`). The page-section component is `PageSection` (`PageSection.tsx`), rendering `.section__container > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height: the bottom padding of `#section-top` and the minimum height of `.content`. Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -172,19 +176,19 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 
 | Partial | Classes | Appearance |
 |---|---|---|
+| `_typography` | element rules | Themed |
+| `_page` | `.main-container`, `.content`, `.flex--center` | Brand gradient |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
-| `_buttons` | `.button`, `.button__return-top` | Brand text; themed fill on return-to-top |
-| `_sections` | `.section__content`, `.section__title` | Themed |
+| `_buttons` | `.button`, `.button__return-top` | Brand fills |
+| `_sections` | `.section__container`, `.section__content`, `.section__content--construction`, `.section__title` | Themed; the circle brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.content`, `.section__container`.
-
-The `.content` hook wraps the page in `Layout.tsx`. The `.section__container` hook wraps `.section__content` in `PageSection.tsx`.
+`Home.tsx` renders `.content` itself and `App.tsx` wraps the 404 page in it; `PageSection.tsx` renders `.section__container`.
 
 ## 12.4 Runtime class names
 
@@ -198,7 +202,8 @@ Applies (React). Classes are set with `className`. A state-dependent class is a 
 | `markup extensions` | `.tsx`, `.ts`, `.html` |
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
-| `exempt roles` | `dark:fill-strong` |
+| `exempt roles` | `dark:fill-strong`, `dark:link` |
+| `text-shadow files` | `components/_buttons.scss`, `components/_typography.scss`, `utilities/_variables.scss` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.

@@ -6,8 +6,8 @@
 .header-container {
   position: fixed;
   top: -$header-height-mobile;
-  background-color: color(primary, dark);
-  border-bottom: 1px solid color(primary, mid);
+  background-color: color(gray, jet);
+  border-bottom: 1px solid color(gray, mid);
   opacity: 0;
   overflow: hidden;
   transition: $transition;
@@ -22,8 +22,7 @@
   }
 
   .button {
-    border: none;
-    border-radius: 0;
+    background-color: color(gray, jet);
     font-weight: 700;
     margin: $space-sm 0;
   }
