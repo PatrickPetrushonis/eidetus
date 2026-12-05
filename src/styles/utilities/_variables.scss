@@ -48,7 +48,22 @@ $medium-screen: 1024px;
 $large-screen: 1366px;
 
 // Fonts
-$font-family: 'Oxygen', sans-serif;
+// Font stack of the page body: the system stack, with no font file loaded.
+$font-family: (
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  'Roboto',
+  'Oxygen',
+  'Ubuntu',
+  'Cantarell',
+  'Fira Sans',
+  'Droid Sans',
+  'Helvetica Neue',
+  sans-serif
+);
+// Font of running text and links. A brand font is named first and imported in src/main.tsx.
+$default-font: sans-serif;
 $heading-font: Georgia, 'Times New Roman', serif;
 
 // Spacing scale

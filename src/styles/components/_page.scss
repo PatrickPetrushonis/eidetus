@@ -22,3 +22,13 @@
 .flex--center {
   align-items: center;
 }
+
+// Grid items have no margin below; this overrides the margin the shared base
+// sets on every column class.
+@for $i from 1 through $grid-columns {
+  .flex__small--#{$i},
+  .flex__large--#{$i},
+  .flex__wide--#{$i} {
+    margin-bottom: 0;
+  }
+}
