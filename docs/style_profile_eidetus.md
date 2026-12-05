@@ -10,6 +10,22 @@ Profile for `scss_style_guide.md` (§16). It holds every fact specific to eidetu
 
 Behavior of these is Unknown until read (0.13): `utils/*`, `hooks/*`.
 
+## 0.18 Layout audit
+
+Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$…-screen` value and one pixel less. It also opens every route a link reaches.
+
+| Route | Note |
+|---|---|
+| `/` | Home page |
+
+## 0.18 Layout audit exceptions
+
+Intended, approved differences from the original build. A row ending in `@LOW-HIGH` covers only those widths, inclusive.
+
+| Item | Reason |
+|---|---|
+| `* { font-family }` | `$default-font` is `sans-serif`; the original named Oxygen first for text and links, loaded no font file and rendered sans-serif. |
+
 ## 1.1 Layout
 
 ```
@@ -62,7 +78,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Translucent tones | `$inset-shadow`, `$text-shadow-soft`, `$text-shadow-button` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
-| Fonts | `$font-family`, `$heading-font` |
+| Fonts | `$font-family`, `$default-font`, `$heading-font` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Motion | `$transition` (`all 0.3s ease-out`) |

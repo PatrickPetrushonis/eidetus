@@ -19,6 +19,11 @@
   }
 }
 
+// The grid item inside the circle keeps the narrow item padding at every width.
+.section__content--construction > div {
+  padding: 0 $space-xs;
+}
+
 // The "Under Construction" circle. It follows .section__content on the same
 // element, so its padding and size win by source order.
 .section__content--construction {
