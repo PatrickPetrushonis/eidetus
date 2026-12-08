@@ -1,12 +1,14 @@
 @use '../utilities' as *;
+@use 'footer-tokens' as tokens;
 
 .footer-container {
   position: absolute;
   bottom: 0;
   left: 0;
-  background-color: color(gray, jet);
-  border-top: 1px solid color(gray, mid);
-  box-sizing: border-box;
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-top: tokens.$border-top;
+  box-sizing: tokens.$box-sizing;
   min-height: $footer-height;
   width: 100%;
 
@@ -23,7 +25,7 @@
   }
 
   .footer-signature {
-    color: color(gray, light);
+    color: tokens.$signature-color;
     display: inline-block;
     font-size: 12px;
     line-height: 16px;
