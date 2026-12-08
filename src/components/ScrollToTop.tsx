@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
 
 import { useScrolledPast } from '../hooks/useScrolledPast';
-import { scrollToTop } from '../utils/scroll';
+import { scrollToTop } from '../utils/scrollToTop';
 
 // Fixed circle shown once the page is scrolled past 100px.
 export function ScrollToTop() {

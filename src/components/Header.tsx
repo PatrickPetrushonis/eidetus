@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { useScrolledPast } from '../hooks/useScrolledPast';
-import { scrollToTop } from '../utils/scroll';
+import { scrollToTop } from '../utils/scrollToTop';
 import { THEME_TOGGLE } from '../utils/theme';
 import { ThemeToggle } from './ThemeToggle';
 
