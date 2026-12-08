@@ -1,4 +1,5 @@
 @use '../utilities' as *;
+@use 'header-tokens' as tokens;
 
 // Header bar: a fixed brand bar, identical in both themes.
 // Script-toggled: .header-container--slim on .header-container (set by
@@ -6,8 +7,9 @@
 .header-container {
   position: fixed;
   top: -$header-height-mobile;
-  background-color: color(gray, jet);
-  border-bottom: 1px solid color(gray, mid);
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-bottom: tokens.$border-bottom;
   opacity: 0;
   overflow: hidden;
   transition: $transition;
@@ -22,12 +24,14 @@
   }
 
   .button {
-    background-color: color(gray, jet);
+    background-color: tokens.$button-background-color;
+    border: tokens.$button-border;
+    border-radius: tokens.$button-border-radius;
     font-weight: 700;
     margin: $space-sm 0;
   }
 
-  :focus-visible { outline-color: color(gray, light); }
+  :focus-visible { outline-color: tokens.$focus-outline-color; }
 }
 
 .header-container--slim {
