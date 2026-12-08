@@ -2,6 +2,7 @@ import type { MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { useScrolledPast } from '../hooks/useScrolledPast';
+import { HEADER_LOGO_TEXT } from '../utils/header.config';
 import { scrollToTop } from '../utils/scrollToTop';
 import { THEME_TOGGLE } from '../utils/theme';
 import { ThemeToggle } from './ThemeToggle';
@@ -27,11 +28,11 @@ export function Header() {
         <div className="header-logo">
           {isHomePage ? (
             <a className="button" href="#section-top" onClick={handleLogoClick}>
-              EIDETUS
+              {HEADER_LOGO_TEXT}
             </a>
           ) : (
             <Link className="button" to="/">
-              EIDETUS
+              {HEADER_LOGO_TEXT}
             </Link>
           )}
         </div>
