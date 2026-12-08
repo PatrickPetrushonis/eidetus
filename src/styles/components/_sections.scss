@@ -1,4 +1,5 @@
 @use '../utilities' as *;
+@use 'sections-tokens' as tokens;
 
 .section__container {
   margin: 0 auto;
@@ -27,17 +28,17 @@
 // The "Under Construction" circle. It follows .section__content on the same
 // element, so its padding and size win by source order.
 .section__content--construction {
-  background-color: color(gray, jet);
-  border: 2px solid color(primary, light);
+  background-color: tokens.$construction-background-color;
+  border: tokens.$construction-border;
   border-radius: 50%;
   box-shadow: -2px -2px 4px 0 $inset-shadow inset;
-  color: color(gray, light);
+  color: tokens.$construction-color;
   height: 300px;
   padding: $space-md;
   width: 300px;
 
   h1 {
-    color: color(primary, light);
+    color: tokens.$construction-heading-color;
   }
 }
 
