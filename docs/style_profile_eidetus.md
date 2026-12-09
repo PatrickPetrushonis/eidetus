@@ -156,7 +156,7 @@ None.
 
 ## 9.1 Heading exceptions
 
-`.section__title` sets its own alignment.
+`.section__title` sets its own alignment. No page renders it; it comes from the sections pack, and the checker's 4.1.4 warning for it stays so that the pack matches its seed.
 
 ## 9.2 Long-form content
 
