@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 import { useElementHeight } from '../hooks/useElementHeight';
+import { SITE_NAME } from '../utils/layout.config';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ScrollToTop } from './ScrollToTop';
@@ -15,7 +16,7 @@ export function Layout({ pagename, children }: LayoutProps) {
   const [footerRef, footerHeight] = useElementHeight<HTMLDivElement>();
 
   useEffect(() => {
-    document.title = `EIDETUS - ${pagename}`;
+    document.title = `${SITE_NAME} - ${pagename}`;
   }, [pagename]);
 
   return (
