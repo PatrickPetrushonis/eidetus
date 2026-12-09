@@ -156,8 +156,6 @@ None.
 
 ## 9.1 Heading exceptions
 
-`.section__title` sets its own alignment. No page renders it; it comes from the sections pack, and the checker's 4.1.4 warning for it stays so that the pack matches its seed.
-
 ## 9.2 Long-form content
 
 None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and §12.3 of this profile in the same change that first needs it.
@@ -199,7 +197,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
 | `_buttons` | `.button`, `.button__return-top` | Brand fills |
-| `_sections` | `.section__container`, `.section__content`, `.section__content--construction`, `.section__title` | Themed; the circle brand |
+| `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed; the circle brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
