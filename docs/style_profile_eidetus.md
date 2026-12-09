@@ -44,7 +44,8 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _typography.scss  _page.scss  _header.scss  _theme-toggle.scss
-    └── _footer.scss  _buttons.scss  _sections.scss
+    ├── _footer.scss  _buttons.scss  _sections.scss
+    └── _buttons-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _sections-tokens.scss
 ```
 
 ## 1.4 Reference site
@@ -219,7 +220,7 @@ Applies (React). Classes are set with `className`. A state-dependent class is a 
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
 | `exempt roles` | `dark:fill-strong`, `dark:link` |
-| `text-shadow files` | `components/_buttons.scss`, `components/_typography.scss`, `utilities/_variables.scss` |
+| `text-shadow files` | `components/_buttons-tokens.scss`, `components/_typography.scss`, `utilities/_variables.scss` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
