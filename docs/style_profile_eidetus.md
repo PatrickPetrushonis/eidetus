@@ -78,7 +78,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Translucent tones | `$inset-shadow`, `$text-shadow-soft`, `$text-shadow-button` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
-| Fonts | `$font-family`, `$default-font`, `$heading-font` |
+| Fonts | `$font-family`: the system stack `-apple-system`, `BlinkMacSystemFont`, `'Segoe UI'`, `'Roboto'`, `'Oxygen'`, `'Ubuntu'`, `'Cantarell'`, `'Fira Sans'`, `'Droid Sans'`, `'Helvetica Neue'`, `sans-serif`; `$default-font` `sans-serif`; `$heading-font` `Georgia, 'Times New Roman', serif` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Motion | `$transition` (`all 0.3s ease-out`) |
