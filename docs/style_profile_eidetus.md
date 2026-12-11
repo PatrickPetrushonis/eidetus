@@ -205,6 +205,10 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 
 `Home.tsx` renders `.content` itself and `App.tsx` wraps the 404 page in it; `PageSection.tsx` renders `.section__container`.
 
+Markup hooks with no rule: `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`.
+
+The `.nav__*` hooks and `.is-open` are the header menu's markup in `Nav.tsx`; the site styles none of them (it has no `nav-styles` pack) and renders none while `HEADER_NAV` is empty.
+
 ## 12.4 Runtime class names
 
 Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`visible ? 'button__return-top is-visible' : 'button__return-top'`).
