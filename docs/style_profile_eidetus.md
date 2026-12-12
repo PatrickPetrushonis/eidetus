@@ -63,7 +63,7 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | `components/_header` | differs: no `.header-controls__nav-toggle`, `.nav-icon`, or list rules; the site's colors; comments |
 | `components/_theme-toggle` | differs: comments; right margin `$space-md` below `$small-screen` |
 | `components/_buttons` | differs: the site's pill button and its colors; comments |
-| `components/_footer` | differs: no `.social-icon*`; the site's colors |
+| `components/_footer` | differs: the values of `_footer-tokens.scss` |
 | `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule; the construction circle |
 | `components/_page`, `components/_typography` | new here |
 | `main.scss` | differs: loads this repository's partials |
@@ -195,7 +195,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
 | `_page` | `.main-container`, `.content`, `.flex--center` | Brand gradient |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
-| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed; the circle brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
