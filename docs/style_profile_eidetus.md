@@ -88,7 +88,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. `$header-height-mobile` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px; the theme toggle (40px + 2 × 12px margins + the border) is also 65px. From `$small-screen` up, `.header-container--slim` removes the button's margins and the bar is 43px. A change to `.button` padding, border, line-height, or header margins updates the matching token in the same change. `.content` is `100vh` less `$footer-height`: the footer reserved below it (§12.1) brings the page to `100vh`, so the circle is centered in the view.
+`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. `$header-height-mobile` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px; the theme toggle (42px + 2 × `$space-sm` margins + the border) is also 65px. From `$small-screen` up, `.header-container--slim` removes the button's margins and the bar is 43px. A change to `.button` padding, border, line-height, or header margins updates the matching token in the same change. `.content` is `100vh` less `$footer-height`: the footer reserved below it (§12.1) brings the page to `100vh`, so the circle is centered in the view.
 
 The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); it is not a constant. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
@@ -162,7 +162,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 38px (wide) and 40px (narrow); return-to-top is 44px; `.button` is 38px.
+The theme toggle is 42px; return-to-top is 44px; `.button` is 42px.
 
 ## 11.7 Status text
 
