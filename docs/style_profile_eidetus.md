@@ -45,7 +45,7 @@ src/styles/
 └── components/
     ├── _typography.scss  _page.scss  _header.scss  _theme-toggle.scss
     ├── _footer.scss  _buttons.scss  _sections.scss
-    └── _buttons-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _sections-tokens.scss
+    └── _buttons-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _sections-tokens.scss  _theme-toggle-tokens.scss
 ```
 
 ## 1.4 Reference site
@@ -61,7 +61,7 @@ The reference site is the base site. These partials are copies of its files with
 | `base/_app-root` | new here |
 | `base/_grid` | identical |
 | `components/_header` | differs: no `.header-controls__nav-toggle`, `.nav-icon`, or list rules; the site's colors; comments |
-| `components/_theme-toggle` | differs: comments; right margin `$space-md` below `$small-screen` |
+| `components/_theme-toggle` | identical (the `theme-toggle-styles` pack) |
 | `components/_buttons` | differs: the site's button and its colors; comments |
 | `components/_footer` | differs: the values of `_footer-tokens.scss` |
 | `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule; the construction circle |
