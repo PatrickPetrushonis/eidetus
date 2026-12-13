@@ -81,10 +81,10 @@ The checker does not compare this table; 1.4.3 covers it.
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Fonts | `$font-family`: the system stack `-apple-system`, `BlinkMacSystemFont`, `'Segoe UI'`, `'Roboto'`, `'Oxygen'`, `'Ubuntu'`, `'Cantarell'`, `'Fira Sans'`, `'Droid Sans'`, `'Helvetica Neue'`, `sans-serif`; `$default-font` `sans-serif`; `$heading-font` `Georgia, 'Times New Roman', serif` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
-| Layering | `$header-container` (z-index) |
+| Layering | `$header-container`, `$button-return-top` (z-index) |
 
 ## 2.3 Derived values
 
