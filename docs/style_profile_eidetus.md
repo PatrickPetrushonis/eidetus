@@ -25,6 +25,11 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | Item | Reason |
 |---|---|
 | `* { font-family }` | `$default-font` is `sans-serif`; the original named Oxygen first for text and links, loaded no font file and rendered sans-serif. |
+| `bar a "EIDETUS" { font-size } @375-767` | The logo is a `.button` link in the pack `Header`; the buttons pack's `.button` takes `padding: 11px 22px` where the original took `padding: 11px`, and `font-size: 14px` below `$small-screen` where the original took 16px. |
+| `bar a "EIDETUS" { padding-right } @375-1366` | The logo is a `.button` link in the pack `Header`; the buttons pack's `.button` takes `padding: 11px 22px` where the original took `padding: 11px`. |
+| `bar a "EIDETUS" { padding-left } @375-1366` | As above. |
+| `bar a "EIDETUS" { text-transform } @375-1366` | The logo is uppercase (owner, 2026-12-14). |
+| `bar a "EIDETUS" { box } @375-1366` | The padding and the uppercase widen the logo link from 106px to 128px. |
 
 ## 1.1 Layout
 
@@ -131,6 +136,14 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 The site's colors are its original colors (3.6) except the header button's fill, which is the header's own `gray` `jet` (`#2e2e29`), set by request on 2026-12-03; the rest is measured, not fitted: `#eaeaea` on the button fill `#357cac` is 3.77:1, the heading `#4885fd` on the circle `#2e2e29` is 3.93:1, and `#eaeaea` on the bars and the circle `#2e2e29` is 11.34:1. The page text `#eaeaea` is 1.47:1 on the top of the gradient (`#c1c5ae`) and 10.48:1 on its bottom (`#32342e`); the checker reads roles only, so these are a visual review.
 
 Exempt roles, listed in §15.9: dark `link` (3.93:1 against `surface`, the original link color) and dark `fill-strong` (1.08:1). A link keeps its bold weight and underlines on hover; no rule uses `fill-strong`.
+
+## 3.6 Color audit exceptions
+
+A row names a selector and property the original colored and the new stylesheet colors differently; the reason records the approved change.
+
+| Selector and property | Reason |
+|---|---|
+| `.button__return-top { background-color }` | The return-to-top button takes the site's button color (`#357cac`) as its fill (owner decision). |
 
 ## 4.3 Image mixins
 
