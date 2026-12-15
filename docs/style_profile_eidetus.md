@@ -81,7 +81,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`mid`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `mono` (`paper`) |
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`mid`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Translucent tones | `$inset-shadow`, `$text-shadow-soft`, `$text-shadow-button` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
@@ -101,23 +101,23 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient) and `.section__content--construction`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons and the circle are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color()` of the original jet, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient) and `.section__content--construction`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons and the circle are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color(gray, jet)`, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
 
 ## 3.2 Roles
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background (the page itself is the gradient in `_page.scss`) | gray-light `#eaeaea` | gray-jet `#2e2e29` |
-| `text` | Body text | gray-jet `#2e2e29` | gray-light `#eaeaea` |
-| `text-muted` | Secondary text | gray-mid `#32342e` | gray-mild `#b3b5ad` |
+| `surface` | Page background (the page itself is the gradient in `_page.scss`) | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `link` | Link text | primary-mild `#254fb5` | primary-light `#4885fd` |
 | `focus` | Focus outline | primary-mild `#254fb5` | primary-light `#4885fd` |
-| `border` | Structural lines | gray-mid `#32342e` | gray-mid `#32342e` |
-| `border-subtle` | Dividers, card and panel borders | gray-mild `#b3b5ad` | gray-dark `#4a4c44` |
-| `border-strong` | Borders that signal state | gray-mid `#32342e` | gray-mild `#b3b5ad` |
-| `fill-strong` | Solid fills | gray-jet `#2e2e29` | gray-mid `#32342e` |
+| `border` | Structural lines | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers, card and panel borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid fills | gray-jet `#21262b` | gray-mid `#5a6877` |
 
-The dark column is the site's original colors: `text` is the original text `#eaeaea`, `link` the original link `#4885fd`. `primary-mild`, `gray-mild` and `gray-dark` are role tones the pages never show.
+The gray roles are the gray palette the sites share (owner, 2026-12-14). The dark column's `link` is the original link `#4885fd`. `primary-mild` is a role tone the pages never show.
 
 ## 3.4 Theme mechanics
 
@@ -129,13 +129,13 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 11.34, 10.48, 6.09 | 11.34, 6.58, **3.93** |
-| `focus`, `border-strong`, `fill-strong` | 3 | 6.09, 10.48, 11.34 | 3.93, 6.58, **1.08** |
-| `border`, `border-subtle` | none (structural) | 10.48, 1.72 | 1.08, 1.56 |
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 6.53 | 13.58, 7.10, **4.39** |
+| `focus`, `border-strong`, `fill-strong` | 3 | 6.53, 5.08, 13.58 | 4.39, 7.10, **2.67** |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-The site's colors are its original colors (3.6) except the header button's fill, which is the header's own `gray` `jet` (`#2e2e29`), set by request on 2026-12-03; the rest is measured, not fitted: `#eaeaea` on the button fill `#357cac` is 3.77:1, the heading `#4885fd` on the circle `#2e2e29` is 3.93:1, and `#eaeaea` on the bars and the circle `#2e2e29` is 11.34:1. The page text `#eaeaea` is 1.47:1 on the top of the gradient (`#c1c5ae`) and 10.48:1 on its bottom (`#32342e`); the checker reads roles only, so these are a visual review.
+The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14), and the header button's fill, which is the header's own `gray` `jet` (`#21262b`), set by request on 2026-12-03; the rest is measured, not fitted: `#f0f2f3` on the button fill `#357cac` is 4.04:1, the heading `#4885fd` on the circle `#21262b` is 4.39:1, and `#f0f2f3` on the bars and the circle `#21262b` is 13.58:1. The page text `#f0f2f3` is 1.58:1 on the top of the gradient (`#c1c5ae`) and 5.08:1 on its bottom (`#5a6877`); the checker reads roles only, so these are a visual review.
 
-Exempt roles, listed in §15.9: dark `link` (3.93:1 against `surface`, the original link color) and dark `fill-strong` (1.08:1). A link keeps its bold weight and underlines on hover; no rule uses `fill-strong`.
+Exempt roles, listed in §15.9: dark `link` (4.39:1 against `surface`, the original link color) and dark `fill-strong` (2.67:1). A link keeps its bold weight and underlines on hover; no rule uses `fill-strong`.
 
 ## 3.6 Color audit exceptions
 
@@ -144,6 +144,21 @@ A row names a selector and property the original colored and the new stylesheet 
 | Selector and property | Reason |
 |---|---|
 | `.button__return-top { background-color }` | The return-to-top button takes the site's button color (`#357cac`) as its fill (owner decision). |
+| `.button { border }` | The button border is the site's link blue (`#4885fd`) and its glow is `gray` `light` (owner, 2026-12-14). |
+| `.button { box-shadow }` | The button glow is `0 0 4px` in `gray` `light`; the original glow was `#4885fd` (owner, 2026-12-14). |
+
+## 3.6 Color remap
+
+Each row is an original color the new stylesheet holds as another value; the audit reads the original as the new value.
+
+| Original | New | Reason |
+|---|---|---|
+| `#eaeaea` | `#f0f2f3` | `gray` `light` of the gray palette the sites share (owner, 2026-12-14). |
+| `#b3b5ad` | `#a9b2bc` | `gray` `mild` of the gray palette the sites share (owner, 2026-12-14). |
+| `#32342e` | `#5a6877` | `gray` `mid` of the gray palette the sites share (owner, 2026-12-14). |
+| `#4a4c44` | `#434c56` | `gray` `dark` of the gray palette the sites share (owner, 2026-12-14). |
+| `#2e2e29` | `#21262b` | `gray` `jet` of the gray palette the sites share (owner, 2026-12-14). |
+| `#ffffff` | `#f0f2f3` | `mono` `paper`, the return-to-top arrow, is `gray` `light` (owner, 2026-12-14: off-white in place of pure white). |
 
 ## 4.3 Image mixins
 

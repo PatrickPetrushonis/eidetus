@@ -1,12 +1,11 @@
 @use 'sass:color';
 @use 'sass:map';
 
-// Palette. Every value is the site's original color: `primary` light, mid and
-// dark, `secondary` mid, `gray` light, mid and jet, `mono` paper (the white
-// the return-to-top arrow was set in). _themes.scss also reads `primary`
-// mild and `gray` mild and dark for the theme roles; the site's pages never
-// show those three tones, so each is a value chosen to meet the role's
-// contrast threshold (3.6.6).
+// Palette. `primary` light, mid and dark and `secondary` mid are the site's
+// original colors; `gray` is the gray palette the sites share. _themes.scss
+// also reads `primary` mild for the theme roles; the site's pages never show
+// that tone, so it is a value chosen to meet the role's contrast threshold
+// (3.6.6).
 $color-map: (
   primary: (
     light: #4885fd,
@@ -18,14 +17,11 @@ $color-map: (
     mid: #c1c5ae
   ),
   gray: (
-    light: #eaeaea,
-    mild: #b3b5ad,
-    mid: #32342e,
-    dark: #4a4c44,
-    jet: #2e2e29
-  ),
-  mono: (
-    paper: #ffffff
+    light: #f0f2f3,
+    mild: #a9b2bc,
+    mid: #5a6877,
+    dark: #434c56,
+    jet: #21262b
   )
 );
 
@@ -37,8 +33,8 @@ $site-roles-dark: ();
 // Translucent tone: the inset shadow of the button hover and the circle.
 $inset-shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 
-// Translucent tones: the text shadow of body text elements (the original
-// gray `jet` at 0.5) and of the button (gray `light` at 0.2).
+// Translucent tones: the text shadow of body text elements (gray
+// `jet` at 0.5) and of the button (gray `light` at 0.2).
 $text-shadow-soft: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 $text-shadow-button: color.change(map.get(map.get($color-map, gray), light), $alpha: 0.2);
 
