@@ -215,8 +215,10 @@ The layout component is `Layout` (`Layout.tsx`). The page-section component is `
 | `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
 | `.is-open` | `Nav.tsx` | `.nav__menu` | `_nav.scss` |
 | `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
+| `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
+| `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.button--secondary`, `.button--gray`.
 
 ## 12.3 Components and hooks
 
