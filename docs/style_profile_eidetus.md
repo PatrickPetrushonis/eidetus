@@ -70,7 +70,7 @@ The reference site is the base site. These partials are copies of its files with
 | `components/_theme-toggle` | identical (the `theme-toggle-styles` pack) |
 | `components/_buttons` | differs: the site's button and its colors; comments |
 | `components/_footer` | differs: the values of `_footer-tokens.scss` |
-| `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule; the construction circle |
+| `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule; the notice circle |
 | `components/_page`, `components/_typography` | new here |
 | `main.scss` | differs: loads this repository's partials |
 | `_about`, `_projects`, `_prose` | base site only |
@@ -101,7 +101,7 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient) and `.section__content--construction`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons and the circle are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color(gray, jet)`, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient) and `.section__content--notice`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons and the circle are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color(gray, jet)`, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
 
 ## 3.2 Roles
 
@@ -225,13 +225,13 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | Partial | Classes | Appearance |
 |---|---|---|
 | `_typography` | element rules | Themed |
-| `_page` | `.main-container`, `.content`, `.flex--center` | Brand gradient |
+| `_page` | `.main-container`, `.content` | Brand gradient |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
-| `_sections` | `.section__container`, `.section__content`, `.section__content--construction` | Themed; the circle brand |
+| `_sections` | `.section__container`, `.section__content`, `.content--center`, `.section__content--notice` | Themed; the circle brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |

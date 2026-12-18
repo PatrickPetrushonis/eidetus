@@ -16,13 +16,6 @@
   min-height: calc(100vh - #{$footer-height});
 }
 
-// Vertical centering of a flex row's children: the original grid's
-// .flex--center. It follows the shared grid's .flex-content on the same
-// property by load order (base loads first).
-.flex--center {
-  align-items: center;
-}
-
 // Grid items have no margin below; this overrides the margin the shared base
 // sets on every column class.
 @for $i from 1 through $grid-columns {
