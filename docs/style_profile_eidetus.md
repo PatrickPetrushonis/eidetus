@@ -17,6 +17,9 @@ Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$�
 | Route | Note |
 |---|---|
 | `/` | Home page |
+| `/affinities` | Affinities index |
+| `/affinities/quiz` | Affinity quiz |
+| `/affinities/blood` | An affinity page |
 
 ## 0.18 Layout audit exceptions
 
@@ -49,8 +52,8 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _typography.scss  _page.scss  _header.scss  _nav.scss  _theme-toggle.scss
-    ├── _footer.scss  _buttons.scss  _sections.scss
-    └── _buttons-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _nav-tokens.scss  _sections-tokens.scss  _theme-toggle-tokens.scss
+    ├── _footer.scss  _buttons.scss  _sections.scss  _cards.scss  _home.scss  _affinity.scss  _quiz.scss
+    └── _buttons-tokens.scss  _cards-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _nav-tokens.scss  _sections-tokens.scss  _theme-toggle-tokens.scss
 ```
 
 ## 1.4 Reference site
@@ -72,6 +75,7 @@ The reference site is the base site. These partials are copies of its files with
 | `components/_footer` | differs: the values of `_footer-tokens.scss` |
 | `components/_sections` | differs: no `.section__rule--*`, no `.flex__small--alt`, no `hr:after` rule; the notice circle |
 | `components/_page`, `components/_typography` | new here |
+| `components/_cards`, `components/_home`, `components/_affinity`, `components/_quiz` | new here: the content pages, with `_cards-tokens` |
 | `main.scss` | differs: loads this repository's partials |
 | `_about`, `_projects`, `_prose` | base site only |
 
@@ -101,7 +105,7 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient) and `.section__content--notice`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons and the circle are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color(gray, jet)`, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, `.button`, `.button__return-top`, `.main-container` (the page gradient), `.section__content--notice` and `.card`. The site's pages show its original colors only (3.6): the page gradient, the bars, the buttons, the circle and the panels are fixed colors in both themes. Text keeps the shadows it had before migration (guide 9.1.4): headings (`color(gray, jet)`, 1px 1px 2px), `p`, `a`, `span`, `small`, `ul` and `li` (`$text-shadow-soft`) and `.button` (`$text-shadow-button`, and on hover `color(gray, light)`).
 
 ## 3.2 Roles
 
@@ -133,7 +137,7 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 | `focus`, `border-strong`, `fill-strong` | 3 | 6.53, 5.08, 13.58 | 4.39, 7.10, **2.67** |
 | `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14), and the header button's fill, which is the header's own `gray` `jet` (`#21262b`), set by request on 2026-12-03; the rest is measured, not fitted: `#f0f2f3` on the button fill `#357cac` is 4.04:1, the heading `#4885fd` on the circle `#21262b` is 4.39:1, and `#f0f2f3` on the bars and the circle `#21262b` is 13.58:1. The page text `#f0f2f3` is 1.58:1 on the top of the gradient (`#c1c5ae`) and 5.08:1 on its bottom (`#5a6877`); the checker reads roles only, so these are a visual review.
+The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14), and the header button's fill, which is the header's own `gray` `jet` (`#21262b`), set by request on 2026-12-03; the rest is measured, not fitted: `#f0f2f3` on the button fill `#357cac` is 4.04:1, the heading `#4885fd` on the circle `#21262b` is 4.39:1, and `#f0f2f3` on the bars and the circle `#21262b` is 13.58:1. Running text on the content pages sits in `.card` panels (`#21262b`): `#f0f2f3` is 13.58:1, the heading and link `#4885fd` is 4.39:1 and the muted `#a9b2bc` is 7.10:1; the checker reads roles only, so these are a visual review.
 
 Exempt roles, listed in §15.9: dark `link` (4.39:1 against `surface`, the original link color) and dark `fill-strong` (2.67:1). A link keeps its bold weight and underlines on hover; no rule uses `fill-strong`.
 
@@ -196,7 +200,7 @@ The theme toggle is 42px; return-to-top is 44px; `.button` is 42px. The hamburge
 
 ## 11.7 Status text
 
-None. No component conveys status.
+The quiz shows `.quiz__error` (`role="alert"`) when a question is unanswered: the message is text, with a rule beside it, so color is not the only signal.
 
 ## 11.8 Expanding regions and tabs
 
@@ -225,19 +229,23 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | Partial | Classes | Appearance |
 |---|---|---|
 | `_typography` | element rules | Themed |
-| `_page` | `.main-container`, `.content` | Brand gradient |
+| `_page` | `.main-container`, `.content`, `.content--page`, `.page-lead` | Brand gradient |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.content--center`, `.section__content--notice` | Themed; the circle brand |
+| `_cards` | `.card`, `.tile`, `.tile__title`, `.tile__name`, `.tile__detail`, `.tile__link`, `.tile-grid`, `.tile-grid--pair` | Brand fills |
+| `_home` | `.reading-order`, `.reading-order__cover`, `.reading-order__body`, `.reading-order__title`, `.reading-order__subtitle`, `.reading-order__status` | Brand fills |
+| `_affinity` | `.sigil`, `.sigil-grid`, `.pair`, `.pair__sides`, `.pair__side`, `.pair__versus`, `.affinity`, `.affinity__tagline`, `.affinity__month`, `.facts`, `.facts__row`, `.pager` | Brand fills |
+| `_quiz` | `.quiz`, `.quiz__question`, `.quiz__fieldset`, `.quiz__prompt`, `.quiz__option`, `.quiz__error`, `.quiz__actions`, `.quiz-result`, `.quiz-result__label`, `.quiz-result__note`, `.quiz-scores` | Brand fills |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-`Home.tsx` renders `.content` itself and `App.tsx` wraps the 404 page in it; `PageSection.tsx` renders `.section__container`.
+Each page in `pages/` renders `.content` itself, and `NotFound.tsx` renders the 404 notice inside it; `PageSection.tsx` renders `.section__container`.
 
 Markup hooks with no rule: `.nav__toggle-switch`.
 

@@ -1,0 +1,52 @@
+@use '../utilities' as *;
+
+// A volume in the reading order (Home.tsx): the cover above the text on narrow screens and beside
+// it from $small-screen, for a volume that has a cover.
+.reading-order {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  @include breakpoint($small-screen) {
+    flex-direction: row;
+  }
+}
+
+.reading-order__cover {
+  border-radius: 6px;
+  display: block;
+  flex: none;
+  height: auto;
+  margin: 0 auto;
+  width: 128px;
+
+  @include breakpoint($small-screen) {
+    margin: 0;
+  }
+}
+
+.reading-order__body {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.reading-order__title {
+  font-size: 22px;
+  line-height: 28px;
+  margin: 0 0 $space-xs;
+  text-align: left;
+}
+
+.reading-order__subtitle {
+  font-style: italic;
+  margin: 0 0 $space-sm;
+}
+
+.reading-order__status {
+  color: color(gray, mild);
+  margin: 0 0 $space-sm;
+}

@@ -1,0 +1,88 @@
+@use '../utilities' as *;
+@use 'cards-tokens' as tokens;
+
+// A content panel: headings, running text and tiles in the brand's fixed colors. It sits over the
+// page gradient, whose light end cannot carry the theme's text color.
+.card {
+  background-color: tokens.$background-color;
+  border: tokens.$border;
+  border-radius: tokens.$border-radius;
+  box-shadow: -2px -2px 4px 0 $inset-shadow inset;
+  color: tokens.$color;
+  margin: 0 0 $space-md;
+  min-width: 0;
+  padding: $space-md;
+
+  h1,
+  h2,
+  h3 {
+    color: tokens.$heading-color;
+  }
+
+  a:not(.button) {
+    color: tokens.$link-color;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// A box inside a panel, outlined and in the panel's colors.
+.tile {
+  border: tokens.$tile-border;
+  border-radius: tokens.$border-radius;
+  min-width: 0;
+  padding: $space-md;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.tile__title {
+  font-size: 22px;
+  line-height: 28px;
+  margin: 0 0 $space-sm;
+  text-align: left;
+}
+
+.tile__name {
+  display: block;
+  font-weight: 700;
+  margin-top: $space-sm;
+}
+
+.tile__detail {
+  color: tokens.$muted-color;
+  display: block;
+  font-size: 14px;
+  margin: 0 0 $space-xs;
+}
+
+// A tile whose whole face is one link: it keeps the panel's text color and drops the underline.
+.tile__link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+// A list of tiles in one column, two from $small-screen with the pair modifier.
+.tile-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 0 0 $space-md;
+  padding: 0;
+}
+
+.tile-grid--pair {
+  @include breakpoint($small-screen) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

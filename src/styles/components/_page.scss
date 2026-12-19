@@ -16,6 +16,19 @@
   min-height: calc(100vh - #{$footer-height});
 }
 
+// A page of running content starts below the fixed header bar instead of centering one block.
+.content--page {
+  box-sizing: border-box;
+  padding-top: $header-height-mobile;
+}
+
+// The opening text of a panel, centered and kept to a readable width.
+.page-lead {
+  margin: 0 auto $space-md;
+  max-width: 720px;
+  text-align: center;
+}
+
 // Grid items have no margin below; this overrides the margin the shared base
 // sets on every column class.
 @for $i from 1 through $grid-columns {

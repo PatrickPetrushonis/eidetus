@@ -1,9 +1,26 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useParams } from 'react-router-dom';
 
 import { Layout } from './components/Layout';
+import { findAffinity } from './data/affinities';
+import Affinities from './pages/Affinities';
+import Affinity from './pages/Affinity';
 import Home from './pages/Home';
-// Import other pages as you create them
-// import About from './pages/About';
+import NotFound from './pages/NotFound';
+import Quiz from './pages/Quiz';
+
+// One affinity page: the page for the slug in the address, or the not-found page for any other slug.
+function AffinityRoute() {
+  const affinity = findAffinity(useParams().slug);
+  return affinity ? (
+    <Layout pagename={affinity.name}>
+      <Affinity affinity={affinity} />
+    </Layout>
+  ) : (
+    <Layout pagename="Page Not Found">
+      <NotFound />
+    </Layout>
+  );
+}
 
 function App() {
   return (
@@ -15,22 +32,24 @@ function App() {
           </Layout>
         } />
 
-        {/* Add other routes as needed */}
+        <Route path="/affinities" element={
+          <Layout pagename="The Affinities">
+            <Affinities />
+          </Layout>
+        } />
+
+        <Route path="/affinities/quiz" element={
+          <Layout pagename="Affinity Quiz">
+            <Quiz />
+          </Layout>
+        } />
+
+        <Route path="/affinities/:slug" element={<AffinityRoute />} />
 
         {/* 404 page */}
         <Route path="*" element={
           <Layout pagename="Page Not Found">
-            <div className="content content--center">
-              <div className="section__container">
-                <div className="section__content section__content--notice">
-                  <div>
-                    <h1>404</h1>
-                    <p>A forgotten space between spaces.</p>
-                    <p><a href="/">Return to homepage</a></p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <NotFound />
           </Layout>
         } />
       </Routes>

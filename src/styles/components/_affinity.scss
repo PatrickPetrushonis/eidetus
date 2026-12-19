@@ -1,0 +1,127 @@
+@use '../utilities' as *;
+
+// A sigil drawing (Sigil.tsx): it takes the text color of the block around it.
+.sigil {
+  display: block;
+  flex: none;
+  height: 64px;
+  margin: 0 auto;
+  width: 64px;
+}
+
+// The sigil tiles of the affinities page: two across, three from $small-screen, four from
+// $medium-screen.
+.sigil-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: repeat(2, 1fr);
+  list-style: none;
+  margin: 0 0 $space-md;
+  padding: 0;
+
+  @include breakpoint($small-screen) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include breakpoint($medium-screen) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// A rival pair tile: the two sigils with their names, then the pair's text.
+.pair {
+  text-align: center;
+}
+
+.pair__sides {
+  align-items: center;
+  display: flex;
+  gap: $space-md;
+  justify-content: center;
+  margin-bottom: $space-sm;
+}
+
+.pair__side {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  .sigil {
+    height: 48px;
+    width: 48px;
+  }
+}
+
+.pair__versus {
+  color: color(gray, mild);
+  font-size: 14px;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+// An affinity page: one panel, centered, with a large sigil above the name.
+.affinity {
+  margin: 0 auto $space-md;
+  max-width: 840px;
+
+  .sigil {
+    height: 120px;
+    margin-bottom: $space-md;
+    width: 120px;
+  }
+}
+
+.affinity__tagline {
+  font-style: italic;
+  text-align: center;
+}
+
+.affinity__month {
+  color: color(gray, mild);
+  text-align: center;
+}
+
+// The profile list: a term and its detail in one row, side by side from $small-screen.
+.facts {
+  margin: 0 0 $space-md;
+}
+
+.facts__row {
+  border-bottom: 1px solid color(gray, mid);
+  display: grid;
+  gap: $space-xs;
+  grid-template-columns: 1fr;
+  padding: $space-sm 0;
+
+  dt {
+    color: color(gray, mild);
+    font-size: 14px;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @include breakpoint($small-screen) {
+    grid-template-columns: 160px 1fr;
+  }
+}
+
+// The previous, index and next links under an affinity page.
+.pager {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-md;
+  justify-content: space-between;
+  margin: 0 auto $space-md;
+  max-width: 840px;
+}

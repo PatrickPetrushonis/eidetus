@@ -1,0 +1,13 @@
+@use '../utilities' as *;
+
+// Values for the content panel (.card) and the boxes inside it (.tile): the brand's fixed colors,
+// the same in both themes, so running text stays legible over the page gradient. A value left null
+// leaves its declaration out of the compiled CSS.
+$background-color: color(gray, jet);
+$border: 2px solid color(primary, light);
+$border-radius: 12px;
+$color: color(gray, light);
+$heading-color: color(primary, light);
+$link-color: color(primary, light);
+$muted-color: color(gray, mild);
+$tile-border: 1px solid color(gray, mid);

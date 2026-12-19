@@ -1,0 +1,99 @@
+@use '../utilities' as *;
+
+// The quiz page: its panels are as wide as the affinity page.
+.quiz {
+  margin: 0 auto $space-md;
+  max-width: 840px;
+}
+
+.quiz__question {
+  margin-bottom: $space-md;
+}
+
+.quiz__fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+// The legend floats so it lays out as a block above the answers.
+.quiz__prompt {
+  float: left;
+  font-weight: 700;
+  margin: 0 0 $space-sm;
+  padding: 0;
+  width: 100%;
+}
+
+.quiz__option {
+  align-items: flex-start;
+  clear: both;
+  cursor: pointer;
+  display: flex;
+  gap: $space-sm;
+  margin: 0 0 $space-sm;
+
+  input[type='radio'] {
+    accent-color: color(primary, light);
+    flex: none;
+    margin: 4px 0 0;
+  }
+}
+
+// A message that the questions are not all answered: text, with a rule beside it.
+.quiz__error {
+  border-left: 4px solid color(primary, light);
+  font-weight: 700;
+  margin: 0 0 $space-md;
+  padding-left: $space-sm;
+}
+
+.quiz__actions {
+  text-align: center;
+
+  .button {
+    cursor: pointer;
+    font-family: $default-font;
+  }
+}
+
+// The result panel.
+.quiz-result {
+  margin: 0 auto $space-md;
+  max-width: 640px;
+  text-align: center;
+}
+
+.quiz-result__label {
+  color: color(gray, mild);
+  margin: 0 0 $space-xs;
+}
+
+.quiz-result__note {
+  color: color(gray, mild);
+  font-size: 14px;
+}
+
+.quiz-scores {
+  border-collapse: collapse;
+  margin: 0 auto $space-md;
+  max-width: 320px;
+  width: 100%;
+
+  caption {
+    font-weight: 700;
+    margin-bottom: $space-sm;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid color(gray, mid);
+    padding: $space-xs $space-sm;
+    text-align: left;
+  }
+
+  td {
+    text-align: right;
+  }
+}

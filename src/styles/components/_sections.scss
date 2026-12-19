@@ -21,7 +21,7 @@
 }
 
 // Centers a page's single block both ways inside .content, whose height the site's _page.scss sets.
-// The 404 page and the "Under Construction" page use it.
+// The 404 page uses it.
 .content--center {
   align-items: center;
   display: flex;
@@ -34,7 +34,7 @@
 }
 
 // The notice circle (.section__content--notice): a centered status block for a short heading and
-// text, used by the "Under Construction" and 404 pages. It follows .section__content on the same
+// text, used by the 404 page. It follows .section__content on the same
 // element, so its padding and size win by source order.
 .section__content--notice {
   align-items: center;
