@@ -32,7 +32,6 @@ export interface Affinity {
   tagline: string;
   weapon: string;
   fightingStyle: Ability;
-  symbol: string;
   color: string;
   texture: string;
   scent: string;
@@ -40,7 +39,6 @@ export interface Affinity {
   density: string | null;
   abilities: readonly Ability[];
   rival: AffinitySlug;
-  allies: readonly AffinitySlug[];
   result: { label: string; text: string };
 }
 
@@ -77,7 +75,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Thick, arterial streams of crimson vitality surge and coil, flowing between life and sacrifice.',
     weapon: 'Bow',
     fightingStyle: { name: 'Kyūdō', description: 'Precision archery channeling life force into each shot.' },
-    symbol: 'Single teardrop shape, point down, enclosed by a perfect circle',
     color: 'Deep red, crimson, dark maroon',
     texture: 'Viscous, syrupy, pulsing',
     scent: 'Metallic, iron-laced, coppery',
@@ -89,7 +86,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Bolster', description: 'Enhances an ally’s endurance for a limited time.' },
     ],
     rival: 'poison',
-    allies: [],
     result: { label: 'Warrior energy', text: 'You move first and ask questions later; resilience is your default state.' },
   },
   {
@@ -102,7 +98,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'A midnight void, speckled with shifting stars, bends the horizon and distorts distance.',
     weapon: 'Cutlass',
     fightingStyle: { name: 'Buccaneer', description: 'Agile cutlass combat with acrobatic maneuvering.' },
-    symbol: 'Three concentric rings with three dots evenly spaced on the outer ring',
     color: 'Deep indigo, void black, cosmic silver',
     texture: 'Silky, seamless, weightless',
     scent: 'Cold air, vacuum-like absence',
@@ -114,7 +109,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Copy', description: 'Mimics spatial abilities from others.' },
     ],
     rival: 'time',
-    allies: [],
     result: { label: 'Restless curiosity', text: 'Stability bores you; you’re happiest mid-exploration.' },
   },
   {
@@ -127,7 +121,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Amber and gold flames lash and flicker, consuming air in restless, scorching hunger.',
     weapon: 'Halberd',
     fightingStyle: { name: 'Naginatajutsu', description: 'Sweeping halberd strikes with relentless offense.' },
-    symbol: 'Upward-pointing triangle, clean-lined, crowned by a small circle',
     color: 'Bright orange, gold, ember-red',
     texture: 'Flickering, crackling, fluid',
     scent: 'Smoky, charred, sulfurous',
@@ -139,7 +132,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Copy', description: 'Mimics an elemental ability from an ally or enemy.' },
     ],
     rival: 'ice',
-    allies: [],
     result: { label: 'Emotional intensity', text: 'You feel everything at full volume and act on it.' },
   },
   {
@@ -152,7 +144,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Rays of searing brilliance refract in cascading prisms, folding and slicing through shadow.',
     weapon: 'Mace',
     fightingStyle: { name: 'Kanabō', description: 'Heavy mace combat for defense and raw power.' },
-    symbol: 'Inner circle with twelve triangles, of alternating sizes, radiating outward',
     color: 'Pure white, prismatic, ethereal gold',
     texture: 'Sharp, radiant, smooth',
     scent: 'Clean air, sunlit warmth',
@@ -164,7 +155,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Bolster', description: 'Enhances an ally’s endurance.' },
     ],
     rival: 'dark',
-    allies: ['fire', 'space'],
     result: { label: 'Guidance and revelation', text: 'You lead by seeing clearly what others miss.' },
   },
   {
@@ -177,7 +167,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'A translucent blue shimmer, flickering between reality and echoes of the unseen.',
     weapon: 'Greataxe',
     fightingStyle: { name: 'Ono', description: 'Greataxe strikes enhanced by summoned spectral allies.' },
-    symbol: 'Vertical infinity loop (lemniscate)',
     color: 'Pale blue, spectral silver, ghostly cyan',
     texture: 'Ethereal, whispery, intangible',
     scent: 'Faint incense, memory-laden air',
@@ -189,7 +178,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Teleport', description: 'Repositions self or spectral allies.' },
     ],
     rival: 'electric',
-    allies: [],
     result: { label: 'Inner strength', text: 'Your willpower outlasts everyone else’s in the room.' },
   },
   {
@@ -202,7 +190,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Deep ochre force presses and rumbles, the immutable weight of mountains and shifting land.',
     weapon: 'Unarmed',
     fightingStyle: { name: 'Hung Gar', description: 'Heavy, grounded strikes with iron rings.' },
-    symbol: 'Square with four inner lines, parallel to each side',
     color: 'Rich brown, dark gold, mineral gray',
     texture: 'Rough, solid, layered',
     scent: 'Earthy, cut grass, deep soil',
@@ -214,7 +201,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Grounding', description: 'Prevents forced movement.' },
     ],
     rival: 'air',
-    allies: [],
     result: { label: 'Structural resilience', text: 'You are the thing that doesn’t move when everything else does.' },
   },
   {
@@ -227,7 +213,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Sickly green vapors coil and slither, corrupting flesh and air with slow, creeping decay.',
     weapon: 'Dual blades',
     fightingStyle: { name: 'Daisho', description: 'Dual-blade strikes for fluid, venomous assaults.' },
-    symbol: 'Closed spiral connecting two concentric circles',
     color: 'Toxic green, iridescent yellow, deep emerald',
     texture: 'Viscous, clinging, bubbling',
     scent: 'Acrid, rotting sweetness, chemical tang',
@@ -239,7 +224,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Critical', description: 'Increases the potency of attacks.' },
     ],
     rival: 'blood',
-    allies: [],
     result: { label: 'Subtle influence', text: 'You shape outcomes quietly, from underneath.' },
   },
   {
@@ -252,7 +236,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'A silver haze ripples and distorts, threading past and future in an ever-shifting veil.',
     weapon: 'Rapier',
     fightingStyle: { name: 'Fencing', description: 'Rapier combat for precise, time-altering strikes.' },
-    symbol: 'Symmetrical hourglass with smooth curves within a circle',
     color: 'Pale silver, dusk purple, iridescent gray',
     texture: 'Misty, undulating, intangible',
     scent: 'Faint petrichor, aged parchment, static charge',
@@ -264,7 +247,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Slow', description: 'Reduces enemy movement and reaction time.' },
     ],
     rival: 'space',
-    allies: [],
     result: { label: 'Long-view strategy', text: 'You’re already three moves past where everyone else is standing.' },
   },
   {
@@ -277,7 +259,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Frigid cyan glacial sheets expand, freezing the air and fracturing reality in crystalline stillness.',
     weapon: 'Spear',
     fightingStyle: { name: 'Sōjutsu', description: 'Precise spear thrusts to slow and silence enemies.' },
-    symbol: 'Diamond shape with clean intersections and four inner facets',
     color: 'Frosty blue, icy white, deep cyan',
     texture: 'Brittle, smooth, glassy',
     scent: 'Cold air, winter frost, untouched snow',
@@ -289,7 +270,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Suppress', description: 'Dampens enemy effectiveness.' },
     ],
     rival: 'fire',
-    allies: [],
     result: { label: 'Calculated endurance', text: 'You outlast, not outburn.' },
   },
   {
@@ -302,7 +282,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'A shifting abyss of ink-black tendrils, devouring light in its silent, creeping depths.',
     weapon: 'Sickle and chain',
     fightingStyle: { name: 'Kusarigama', description: 'Sickle and chain combat for entanglement and precision.' },
-    symbol: 'Solid open eye with a centered pupil',
     color: 'Pure black, void-like, deep violet undertones',
     texture: 'Thick, oily, shadowy',
     scent: 'Damp stone (petrichor), cold night air',
@@ -314,7 +293,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Decay', description: 'Slowly erodes an enemy’s strength.' },
     ],
     rival: 'light',
-    allies: [],
     result: { label: 'Visionary detachment', text: 'You see what’s hidden because you never stopped looking.' },
   },
   {
@@ -327,7 +305,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'Neon arcs of lightning flicker and crackle, striking unpredictably through the void.',
     weapon: 'Greatsword',
     fightingStyle: { name: 'Ōdachi', description: 'High-speed claymore strikes for overwhelming force.' },
-    symbol: 'Lightning bolt emerging from an inner circle',
     color: 'Bright electric blue, ultraviolet, cyan',
     texture: 'Jagged, pulsing, raw',
     scent: 'Burnt air, metallic',
@@ -339,7 +316,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Critical', description: 'Amplifies the damage of precise strikes.' },
     ],
     rival: 'spirit',
-    allies: [],
     result: { label: 'Unpredictable innovation', text: 'Rules are a starting point, not a boundary.' },
   },
   {
@@ -352,7 +328,6 @@ export const AFFINITIES: readonly Affinity[] = [
     tagline: 'A pale silver current rushes unseen, shifting between a gentle whisper and a violent tempest.',
     weapon: 'Staff',
     fightingStyle: { name: 'Bōjutsu', description: 'Staff combat for swift, unpredictable strikes.' },
-    symbol: 'Three parallel waves that flow horizontally',
     color: 'Soft silver, pale blue, sky white',
     texture: 'Wispy, flowing, shifting',
     scent: 'Crisp air, fresh wind, sea breeze',
@@ -364,7 +339,6 @@ export const AFFINITIES: readonly Affinity[] = [
       { name: 'Launch', description: 'Sends enemies into vulnerable positions.' },
     ],
     rival: 'earth',
-    allies: [],
     result: { label: 'Adaptable freedom', text: 'You belong to no fixed shape, and that’s the point.' },
   },
 ];

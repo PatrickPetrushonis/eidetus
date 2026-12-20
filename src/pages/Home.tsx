@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom';
 
 import { Hero } from '../components/Hero';
 import { PageSection } from '../components/PageSection';
-import { RELEASES, isReleased, releaseStatus } from '../data/releases';
+import { RELEASES, releaseStatus } from '../data/releases';
 
 // The series hub: what the series is, where to begin, and the volumes in reading order.
 const Home = () => {
   const first = RELEASES[0];
+  const listed = RELEASES.filter((release) => release.listed);
 
   return (
     <div className="content content--page">
@@ -21,7 +22,7 @@ const Home = () => {
                 Start with Volume 1, then explore the twelve affinities. Nothing on this site
                 spoils a volume you have not read.
               </p>
-              {first.readUrl !== null && isReleased(first) ? (
+              {first.readUrl !== null ? (
                 <a className="button button--primary" href={first.readUrl}>
                   Start reading
                 </a>
@@ -40,9 +41,9 @@ const Home = () => {
         </div>
 
         <div className="card">
-          <h2>Reading order</h2>
+          <h2>Volumes</h2>
           <ol className="tile-grid">
-            {RELEASES.map((release) => (
+            {listed.map((release) => (
               <li className="tile reading-order" key={release.id}>
                 {release.cover !== null && (
                   <img
@@ -59,7 +60,7 @@ const Home = () => {
                   <p className="reading-order__status">{releaseStatus(release)}</p>
                   <p>{release.summary}</p>
                   {release.note !== null && <p>{release.note}</p>}
-                  {isReleased(release) && release.readUrl !== null && (
+                  {release.readUrl !== null && (
                     <a href={release.readUrl}>Read {release.label}</a>
                   )}
                 </div>

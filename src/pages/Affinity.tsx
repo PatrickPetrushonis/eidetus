@@ -19,7 +19,6 @@ const Affinity = ({ affinity }: { affinity: AffinityData }) => {
       term: 'Fighting style',
       detail: `${affinity.fightingStyle.name}: ${affinity.fightingStyle.description}`,
     },
-    { term: 'Symbol', detail: affinity.symbol },
     { term: 'Color', detail: affinity.color },
     { term: 'Texture', detail: affinity.texture },
     { term: 'Scent', detail: affinity.scent },
@@ -60,23 +59,10 @@ const Affinity = ({ affinity }: { affinity: AffinityData }) => {
             ))}
           </ul>
 
-          <h2>{isNeutral ? 'Pairing and allies' : 'Rival and allies'}</h2>
+          <h2>{isNeutral ? 'Pairing' : 'Rival'}</h2>
           <p>
             {isNeutral ? 'Paired with' : 'Rival'}:{' '}
-            <Link to={`/affinities/${rival.slug}`}>{rival.name}</Link>.{' '}
-            {affinity.allies.length > 0 ? (
-              <>
-                Allies:{' '}
-                {affinity.allies.map((slug, index) => (
-                  <span key={slug}>
-                    {index > 0 && ', '}
-                    <Link to={`/affinities/${slug}`}>{getAffinity(slug).name}</Link>
-                  </span>
-                ))}
-                .
-              </>
-            ) : null}
-            {isNeutral ? 'No allies.' : null}
+            <Link to={`/affinities/${rival.slug}`}>{rival.name}</Link>.
           </p>
           <p>
             <Link to="/affinities#rivals">All rival pairs</Link>

@@ -11,8 +11,10 @@ export interface Release {
   note: string | null;
   // ISO 8601 date and time in UTC; null until a date is announced.
   releaseDate: string | null;
-  // Where a released volume is read; null when it has no reading page.
+  // Where the volume is read; null when it has no reading page.
   readUrl: string | null;
+  // Whether the home page lists the volume. A volume with no announced date is not listed.
+  listed: boolean;
   // A cover image under public/, or null when the volume has none.
   cover: string | null;
 }
@@ -27,6 +29,7 @@ export const RELEASES: readonly Release[] = [
     note: 'Published in serial.',
     releaseDate: '2027-01-01T17:00:00Z',
     readUrl: 'https://patrickpetrushonis.com/volumes/1/',
+    listed: true,
     cover: '/app/img/volume-1-cover.webp',
   },
   {
@@ -37,6 +40,7 @@ export const RELEASES: readonly Release[] = [
     note: null,
     releaseDate: null,
     readUrl: null,
+    listed: false,
     cover: null,
   },
   {
@@ -47,6 +51,7 @@ export const RELEASES: readonly Release[] = [
     note: null,
     releaseDate: null,
     readUrl: null,
+    listed: false,
     cover: null,
   },
   {
@@ -57,6 +62,7 @@ export const RELEASES: readonly Release[] = [
     note: null,
     releaseDate: null,
     readUrl: null,
+    listed: false,
     cover: null,
   },
 ];

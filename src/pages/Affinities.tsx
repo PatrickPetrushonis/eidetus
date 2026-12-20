@@ -52,8 +52,7 @@ const Affinities = () => (
         <p className="page-lead">
           Each affinity has one rival. The pairs define fundamental conflicts of existence, but
           rivals are not rigid enemies: they are the interplay that keeps the constellation in
-          balance. Beyond its rival, an affinity shares effects with up to two allied affinities.
-          Light, for instance, allies with Fire and Space. Earth and Air have no allies.
+          balance.
         </p>
         <ul className="tile-grid tile-grid--pair">
           {AFFINITY_PAIRS.map((pair) => {
