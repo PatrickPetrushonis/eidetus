@@ -1,0 +1,56 @@
+@use '../utilities' as *;
+
+// Values for the home page hero (Hero.tsx).
+//
+// The stage is a square. The frame is the full mosaic (1515 x 1458 px of artwork) centered in it,
+// and each layer is placed in percent of the frame. The left and right halves sit where they sit
+// in the full mosaic. The two triangle layers and the underglow are not visible in the full
+// mosaic, so each is centered on the gap between the halves; change its top and left to move it.
+//
+// A shift is a percent of the layer's own width (x) or height (y) at a pointer position of 1,
+// the pointer at the right or bottom edge of the stage; a negative shift moves the layer the other
+// way. The horizontal shift of the halves is taken at the spread instead (-1 with the pointer
+// over the center line, 1 at the left or right edge): the halves move apart at the center and
+// toward it at the edges, away from the pointer. The layers behind move less.
+
+$stage-max-width: 640px;
+$frame-width: 68%;
+$frame-top: 17.28%;
+$frame-left: 16%;
+
+$layer-left-left: 0;
+$layer-left-top: 0;
+$layer-left-width: 54.06%;
+$layer-right-left: 47.06%;
+$layer-right-top: 2.74%;
+$layer-right-width: 52.94%;
+$layer-underglow-left: 30.33%;
+$layer-underglow-top: -7.72%;
+$layer-underglow-width: 41.32%;
+$layer-triangles-1-left: 32.77%;
+$layer-triangles-1-top: 9.47%;
+$layer-triangles-1-width: 34.46%;
+$layer-triangles-2-left: 37.1%;
+$layer-triangles-2-top: 9.5%;
+$layer-triangles-2-width: 25.94%;
+
+$shift-left-x: 2.4%;
+$shift-left-y: -0.7%;
+$shift-right-x: -2.4%;
+$shift-right-y: 0.7%;
+$shift-triangles-1-x: 3.2%;
+$shift-triangles-1-y: 1.2%;
+$shift-triangles-2-x: -2.6%;
+$shift-triangles-2-y: -1%;
+$shift-underglow-x: 1.2%;
+$shift-underglow-y: 0.6%;
+
+// The ring of affinity links: the size of a link in percent of the stage, the size of its sigil in
+// percent of the link, and the colors.
+$link-size: 14%;
+$link-sigil-size: 70%;
+$link-background: color(gray, jet);
+$link-border: 1px solid color(gray, mid);
+$link-hover-border-color: color(primary, light);
+$sigil-color: color(gray, light);
+$sigil-hover-color: color(primary, light);

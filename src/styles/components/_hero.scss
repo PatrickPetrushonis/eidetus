@@ -1,0 +1,208 @@
+@use '../utilities' as *;
+@use 'hero-tokens' as tokens;
+
+// The home page hero (Hero.tsx): a mosaic of five layers that shift with the pointer, ringed by the
+// twelve affinity links. Placement and shift values are in _hero-tokens.scss.
+.hero {
+  text-align: center;
+}
+
+// The square the scene is drawn in. Hero.tsx sets --hero-x and --hero-y on it as the pointer moves
+// (-1 at the left or top edge, 1 at the right or bottom edge, 0 at rest) and --hero-spread (-1
+// over the center line, 1 at the left or right edge, 0 at rest).
+.hero__stage {
+  --hero-spread: 0;
+  --hero-x: 0;
+  --hero-y: 0;
+
+  position: relative;
+  aspect-ratio: 1;
+  margin: 0 auto $space-md;
+  max-width: tokens.$stage-max-width;
+  width: 100%;
+}
+
+// The full mosaic's footprint; the layers are placed inside it.
+.hero__frame {
+  position: absolute;
+  top: tokens.$frame-top;
+  left: tokens.$frame-left;
+  aspect-ratio: 1.0391;
+  width: tokens.$frame-width;
+}
+
+.hero__layer {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+}
+
+// Back to front: underglow, triangles, then the two halves.
+.hero__layer--underglow {
+  top: tokens.$layer-underglow-top;
+  left: tokens.$layer-underglow-left;
+  transform: translate(
+    calc(var(--hero-x) * #{tokens.$shift-underglow-x}),
+    calc(var(--hero-y) * #{tokens.$shift-underglow-y})
+  );
+  width: tokens.$layer-underglow-width;
+}
+
+.hero__layer--triangles-1 {
+  top: tokens.$layer-triangles-1-top;
+  left: tokens.$layer-triangles-1-left;
+  transform: translate(
+    calc(var(--hero-x) * #{tokens.$shift-triangles-1-x}),
+    calc(var(--hero-y) * #{tokens.$shift-triangles-1-y})
+  );
+  width: tokens.$layer-triangles-1-width;
+}
+
+.hero__layer--triangles-2 {
+  top: tokens.$layer-triangles-2-top;
+  left: tokens.$layer-triangles-2-left;
+  transform: translate(
+    calc(var(--hero-x) * #{tokens.$shift-triangles-2-x}),
+    calc(var(--hero-y) * #{tokens.$shift-triangles-2-y})
+  );
+  width: tokens.$layer-triangles-2-width;
+}
+
+.hero__layer--left {
+  top: tokens.$layer-left-top;
+  left: tokens.$layer-left-left;
+  transform: translate(
+    calc(var(--hero-spread) * #{tokens.$shift-left-x}),
+    calc(var(--hero-y) * #{tokens.$shift-left-y})
+  );
+  width: tokens.$layer-left-width;
+}
+
+.hero__layer--right {
+  top: tokens.$layer-right-top;
+  left: tokens.$layer-right-left;
+  transform: translate(
+    calc(var(--hero-spread) * #{tokens.$shift-right-x}),
+    calc(var(--hero-y) * #{tokens.$shift-right-y})
+  );
+  width: tokens.$layer-right-width;
+}
+
+// The ring of links, drawn over the mosaic, 42.5% of the stage from its center.
+.hero__ring {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero__link {
+  position: absolute;
+  align-items: center;
+  aspect-ratio: 1;
+  background-color: tokens.$link-background;
+  border: tokens.$link-border;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  width: tokens.$link-size;
+
+  &:hover {
+    border-color: tokens.$link-hover-border-color;
+  }
+
+  .sigil {
+    color: tokens.$sigil-color;
+    height: tokens.$link-sigil-size;
+    margin: 0;
+    width: tokens.$link-sigil-size;
+  }
+
+  &:hover .sigil {
+    color: tokens.$sigil-hover-color;
+  }
+}
+
+// A link's place on the ring: the first six down the right side, 1:00 to 5:00, and the last six
+// up the left side, 7:00 to 11:00.
+// right side, 1 of 6
+.hero__link--blood {
+  top: 13.19%;
+  left: 71.25%;
+}
+
+// right side, 2 of 6
+.hero__link--space {
+  top: 25.02%;
+  left: 84.38%;
+}
+
+// right side, 3 of 6
+.hero__link--fire {
+  top: 41.16%;
+  left: 91.57%;
+}
+
+// right side, 4 of 6
+.hero__link--light {
+  top: 58.84%;
+  left: 91.57%;
+}
+
+// right side, 5 of 6
+.hero__link--spirit {
+  top: 74.98%;
+  left: 84.38%;
+}
+
+// right side, 6 of 6
+.hero__link--earth {
+  top: 86.81%;
+  left: 71.25%;
+}
+
+// left side, 1 of 6
+.hero__link--poison {
+  top: 86.81%;
+  left: 28.75%;
+}
+
+// left side, 2 of 6
+.hero__link--time {
+  top: 74.98%;
+  left: 15.62%;
+}
+
+// left side, 3 of 6
+.hero__link--ice {
+  top: 58.84%;
+  left: 8.43%;
+}
+
+// left side, 4 of 6
+.hero__link--dark {
+  top: 41.16%;
+  left: 8.43%;
+}
+
+// left side, 5 of 6
+.hero__link--electric {
+  top: 25.02%;
+  left: 15.62%;
+}
+
+// left side, 6 of 6
+.hero__link--air {
+  top: 13.19%;
+  left: 28.75%;
+}
+
+// The name of the affinity under the pointer or focus. It keeps two lines of room so the page does
+// not move when the text changes.
+.hero__caption {
+  margin: 0 0 $space-md;
+  min-height: 3em;
+}

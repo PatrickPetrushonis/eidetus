@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import { Hero } from '../components/Hero';
 import { PageSection } from '../components/PageSection';
 import { RELEASES, isReleased, releaseStatus } from '../data/releases';
 
@@ -10,13 +11,7 @@ const Home = () => {
   return (
     <div className="content content--page">
       <PageSection>
-        <div className="card">
-          <h1>The Eidetus Companion</h1>
-          <p className="page-lead">
-            A companion to the Eidetus series: the twelve affinities, a quiz to find yours, and more
-            of the world as each volume is published.
-          </p>
-        </div>
+        <Hero />
 
         <div className="card">
           <ul className="tile-grid tile-grid--pair">

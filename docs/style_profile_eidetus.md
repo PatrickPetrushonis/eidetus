@@ -52,8 +52,8 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _typography.scss  _page.scss  _header.scss  _nav.scss  _theme-toggle.scss
-    ├── _footer.scss  _buttons.scss  _sections.scss  _cards.scss  _home.scss  _affinity.scss  _quiz.scss
-    └── _buttons-tokens.scss  _cards-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _nav-tokens.scss  _sections-tokens.scss  _theme-toggle-tokens.scss
+    ├── _footer.scss  _buttons.scss  _sections.scss  _cards.scss  _home.scss  _hero.scss  _affinity.scss  _quiz.scss
+    └── _buttons-tokens.scss  _cards-tokens.scss  _footer-tokens.scss  _header-tokens.scss  _hero-tokens.scss  _nav-tokens.scss  _sections-tokens.scss  _theme-toggle-tokens.scss
 ```
 
 ## 1.4 Reference site
@@ -196,7 +196,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 42px; return-to-top is 44px; `.button` is 42px. The hamburger checkbox is 28px (`$nav-toggle-size`): it covers the 28px menu icon, and it renders only while `HEADER_NAV` lists an entry.
+The theme toggle is 42px; return-to-top is 44px; `.button` is 42px. The hamburger checkbox is 28px (`$nav-toggle-size`): it covers the 28px menu icon, and it renders only while `HEADER_NAV` lists an entry. A hero link is 14% of the stage: 45px on a 320px stage and 90px at the 640px maximum.
 
 ## 11.7 Status text
 
@@ -238,6 +238,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_sections` | `.section__container`, `.section__content`, `.content--center`, `.section__content--notice` | Themed; the circle brand |
 | `_cards` | `.card`, `.tile`, `.tile__title`, `.tile__name`, `.tile__detail`, `.tile__link`, `.tile-grid`, `.tile-grid--pair` | Brand fills |
 | `_home` | `.reading-order`, `.reading-order__cover`, `.reading-order__body`, `.reading-order__title`, `.reading-order__subtitle`, `.reading-order__status` | Brand fills |
+| `_hero` | `.hero`, `.hero__stage`, `.hero__frame`, `.hero__layer`, `.hero__layer--underglow`, `.hero__layer--triangles-1`, `.hero__layer--triangles-2`, `.hero__layer--left`, `.hero__layer--right`, `.hero__ring`, `.hero__link`, `.hero__link--blood`, `.hero__link--space`, `.hero__link--fire`, `.hero__link--light`, `.hero__link--spirit`, `.hero__link--earth`, `.hero__link--poison`, `.hero__link--time`, `.hero__link--ice`, `.hero__link--dark`, `.hero__link--electric`, `.hero__link--air`, `.hero__caption` | Brand fills |
 | `_affinity` | `.sigil`, `.sigil-grid`, `.pair`, `.pair__sides`, `.pair__side`, `.pair__versus`, `.affinity`, `.affinity__tagline`, `.affinity__month`, `.facts`, `.facts__row`, `.pager` | Brand fills |
 | `_quiz` | `.quiz`, `.quiz__question`, `.quiz__fieldset`, `.quiz__prompt`, `.quiz__option`, `.quiz__error`, `.quiz__actions`, `.quiz-result`, `.quiz-result__label`, `.quiz-result__note`, `.quiz-scores` | Brand fills |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
@@ -246,6 +247,8 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
 Each page in `pages/` renders `.content` itself, and `NotFound.tsx` renders the 404 notice inside it; `PageSection.tsx` renders `.section__container`.
+
+`Hero.tsx` sets `--hero-x`, `--hero-y` and `--hero-spread` on `.hero__stage` through `trackPointer` in `utils/parallax.ts`; `_hero.scss` turns them into the shift of each layer. A touch pointer or a reduced-motion setting leaves them at 0.
 
 Markup hooks with no rule: `.nav__toggle-switch`.
 
