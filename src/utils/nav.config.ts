@@ -1,4 +1,5 @@
 import type { NavItem } from '../components/Nav';
+import { SITE_LIVE } from './site.config';
 
 // Header menu entries the site owns: the toolkit copies this file once and never overwrites it.
 // An empty list means no menu: Nav renders nothing.
@@ -8,7 +9,10 @@ import type { NavItem } from '../components/Nav';
 //   { kind: 'anchor', label: 'Story', href: '#story' }       an element of the home page
 //   { kind: 'page', label: 'Contact', href: '/contact' }     a route of the site
 //   { kind: 'external', label: 'Eidetus', href: 'https://www.eidetus.com' }   another site
-export const HEADER_NAV: readonly NavItem[] = [
+const OPEN_NAV: readonly NavItem[] = [
   { kind: 'page', label: 'Affinities', href: '/affinities' },
   { kind: 'page', label: 'Quiz', href: '/affinities/quiz', primary: true },
 ];
+
+// The menu shows OPEN_NAV once SITE_LIVE is on (utils/site.config.ts) and is empty before.
+export const HEADER_NAV: readonly NavItem[] = SITE_LIVE ? OPEN_NAV : [];

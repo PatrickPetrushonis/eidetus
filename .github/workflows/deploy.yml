@@ -34,6 +34,7 @@ jobs:
         run: npm run build
         env:
           VITE_CONTACT_FORM_TOKEN: ${{ secrets.VITE_CONTACT_FORM_TOKEN }}
+          VITE_SITE_LIVE: ${{ vars.SITE_LIVE }}
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

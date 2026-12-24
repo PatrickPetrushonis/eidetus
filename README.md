@@ -73,3 +73,11 @@ export default defineConfig([
 ])
 
 ```
+
+## Launch flag
+
+The build shows an "Under Construction" notice on `/`, the not-found page on every other route and no header menu until `VITE_SITE_LIVE` is `true` at build time.
+
+- Deployed site: set the repository variable `SITE_LIVE` to `true` (Settings > Secrets and variables > Actions > Variables), then run the "Deploy to GitHub Pages" workflow. The workflow passes the variable to the build as `VITE_SITE_LIVE`.
+- Local: put `VITE_SITE_LIVE=true` in `.env.local` (gitignored) so `npm run dev` shows the full site.
+- The flag is read at build time, so changing the variable alone changes nothing until a new build is deployed.

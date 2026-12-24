@@ -246,7 +246,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Each page in `pages/` renders `.content` itself, and `NotFound.tsx` renders the 404 notice inside it; `PageSection.tsx` renders `.section__container`.
+Each page in `pages/` renders `.content` itself, and `NotFound.tsx` and `UnderConstruction.tsx` render a notice circle inside it; `PageSection.tsx` renders `.section__container`.
 
 `Hero.tsx` sets `--hero-x`, `--hero-y` and `--hero-spread` on `.hero__stage` through `trackPointer` in `utils/parallax.ts`; `_hero.scss` turns them into the shift of each layer. A touch pointer or a reduced-motion setting leaves them at 0.
 
