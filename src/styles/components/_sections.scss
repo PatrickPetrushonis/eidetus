@@ -51,6 +51,10 @@
   text-align: center;
   width: 300px;
 
+  a {
+    color: tokens.$notice-link-color;
+  }
+
   h1 {
     color: tokens.$notice-heading-color;
   }

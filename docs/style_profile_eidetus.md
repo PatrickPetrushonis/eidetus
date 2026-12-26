@@ -137,7 +137,7 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 | `focus`, `border-strong`, `fill-strong` | 3 | 6.53, 5.08, 13.58 | 4.39, 7.10, **2.67** |
 | `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14), and the header button's fill, which is the header's own `gray` `jet` (`#21262b`), set by request on 2026-12-03; the rest is measured, not fitted: `#f0f2f3` on the button fill `#357cac` is 4.04:1, the heading `#4885fd` on the circle `#21262b` is 4.39:1, and `#f0f2f3` on the bars and the circle `#21262b` is 13.58:1. Running text on the content pages sits in `.card` panels (`#21262b`): `#f0f2f3` is 13.58:1, the heading and link `#4885fd` is 4.39:1 and the muted `#a9b2bc` is 7.10:1; the checker reads roles only, so these are a visual review.
+The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14), and the header button's fill, which is the header's own `gray` `jet` (`#21262b`), set by request on 2026-12-03; the rest is measured, not fitted: `#f0f2f3` on the button fill `#357cac` is 4.04:1, the heading `#4885fd` on the circle `#21262b` is 4.39:1, the link in the circle `#51a6af` is 5.39:1, and `#f0f2f3` on the bars and the circle `#21262b` is 13.58:1. Running text on the content pages sits in `.card` panels (`#21262b`): `#f0f2f3` is 13.58:1, the heading `#4885fd` is 4.39:1, the link `#51a6af` is 5.39:1 and the muted `#a9b2bc` is 7.10:1; the checker reads roles only, so these are a visual review.
 
 Exempt roles, listed in §15.9: dark `link` (4.39:1 against `surface`, the original link color) and dark `fill-strong` (2.67:1). A link keeps its bold weight and underlines on hover; no rule uses `fill-strong`.
 
@@ -244,7 +244,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_app-root` | `.app-root` | Layout only |
-| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0`, `.visually-hidden` | None |
 
 Each page in `pages/` renders `.content` itself, and `NotFound.tsx` and `UnderConstruction.tsx` render a notice circle inside it; `PageSection.tsx` renders `.section__container`.
 
