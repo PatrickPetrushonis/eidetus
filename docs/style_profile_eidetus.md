@@ -242,7 +242,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_affinity` | `.sigil`, `.sigil-grid`, `.pair`, `.pair__sides`, `.pair__side`, `.pair__versus`, `.affinity`, `.affinity__tagline`, `.affinity__month`, `.facts`, `.facts__row`, `.pager` | Brand fills |
 | `_quiz` | `.quiz`, `.quiz__question`, `.quiz__fieldset`, `.quiz__prompt`, `.quiz__option`, `.quiz__error`, `.quiz__actions`, `.quiz-result`, `.quiz-result__label`, `.quiz-result__note`, `.quiz-scores` | Brand fills |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
-| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
