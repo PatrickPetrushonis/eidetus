@@ -34,6 +34,11 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | `bar a "EIDETUS" { text-transform } @375-1366` | The logo is uppercase (owner, 2026-12-14). |
 | `bar a "EIDETUS" { font-family } @375-1366` | The logo is set in the brand font EIDETUS P22 Sting, loaded from `public/app/fonts` (owner, 2026-12-26). |
 | `bar a "EIDETUS" { box } @375-1366` | The padding and the uppercase widen the logo link from 106px to 128px. |
+| `body h1 "Under Construction" { * } @375-1366` | The shell now renders a main landmark that the original lacked; the audit keys the heading under main, so it is reported missing here and its replacement under main is counted as added and not compared (owner, 2026-12-26). |
+| `body p "Exciting updates coming soon!" { * } @375-1366` | The shell now renders a main landmark that the original lacked; the audit keys the heading under main, so it is reported missing here and its replacement under main is counted as added and not compared (owner, 2026-12-26). |
+| `body h1 "404 - Page Not Found" { * } @375-1366` | The not-found page is the notice circle with the heading 404 and the line A forgotten space between spaces; the original's read 404 - Page Not Found (owner, 2026-12-26). |
+| `body p "The page you're looking for doesn't exis" { * } @375-1366` | The not-found page is the notice circle with the heading 404 and the line A forgotten space between spaces; the original's read 404 - Page Not Found (owner, 2026-12-26). |
+| `#fixed-top { covered } @375-1366` | The original's not-found page started its first text under the fixed header; the current one starts at 339px, below the 65px bar (owner, 2026-12-26). |
 | `#fonts { loaded } @375-1366` | The brand font EIDETUS P22 Sting loads for the header logo and the h1 (owner, 2026-12-26). |
 
 ## 1.1 Layout
@@ -152,6 +157,7 @@ A row names a selector and property the original colored and the new stylesheet 
 | `.button__return-top { background-color }` | The return-to-top button takes the site's button color (`#357cac`) as its fill (owner decision). |
 | `.button { border }` | The button border is the site's link blue (`#4885fd`) and its glow is `gray` `light` (owner, 2026-12-14). |
 | `.button { box-shadow }` | The button glow is `0 0 4px` in `gray` `light`; the original glow was `#4885fd` (owner, 2026-12-14). |
+| `.section__content--construction { * }` | The original's notice circle is the class `.section__content--notice` here, with the same background, border, text and shadow colors (owner, 2026-12-27). |
 
 ## 3.6 Color remap
 
