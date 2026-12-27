@@ -1,8 +1,15 @@
 @use '../utilities' as *;
 
-// Headings take the serif heading font; h1 is larger than the shared base's.
-// These rules follow the base's on the same selectors by load order (base
-// loads first).
+// The brand font, served from public/app/fonts. It has one weight.
+@font-face {
+  font-display: swap;
+  font-family: 'EIDETUS P22 Sting';
+  src: url('/app/fonts/EIDETUSP22Sting.otf') format('opentype');
+}
+
+// Headings take the serif heading font; h1 takes the brand font and is larger than the
+// shared base's. These rules follow the base's on the same selectors by load order
+// (base loads first).
 h1,
 h2,
 h3,
@@ -23,11 +30,13 @@ li {
 }
 
 h1 {
+  font-family: $brand-font;
+  font-synthesis: none;
   line-height: 36px;
 
   @include breakpoint($small-screen) {
-    font-size: 48px;
-    line-height: 48px;
+    font-size: 40px;
+    line-height: 40px;
   }
 }
 
@@ -39,4 +48,11 @@ small,
 ul,
 li {
   text-shadow: 1px 1px 1px $text-shadow-soft;
+}
+
+// The header logo is set in the brand font. The header bar makes its buttons bold; the font has
+// one weight, so the browser is not to draw a bold one.
+.header-logo a {
+  font-family: $brand-font;
+  font-synthesis: none;
 }

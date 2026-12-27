@@ -61,6 +61,9 @@ $font-family: (
 // Font of running text and links. A brand font is named first and imported in src/main.tsx.
 $default-font: sans-serif;
 $heading-font: Georgia, 'Times New Roman', serif;
+// The brand font of the header logo and h1, loaded by the @font-face in
+// components/_typography.
+$brand-font: 'EIDETUS P22 Sting', sans-serif;
 
 // Spacing scale
 $space-xs: 5.5px;

@@ -27,12 +27,14 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 
 | Item | Reason |
 |---|---|
-| `* { font-family }` | `$default-font` is `sans-serif`; the original named Oxygen first for text and links, loaded no font file and rendered sans-serif. |
+| `* { font-family }` | `$default-font` is `sans-serif`; the original named Oxygen first for text and links, loaded no font file and rendered sans-serif. The h1 is set in the brand font EIDETUS P22 Sting (owner, 2026-12-26). |
 | `bar a "EIDETUS" { font-size } @375-767` | The logo is a `.button` link in the pack `Header`; the buttons pack's `.button` takes `padding: 11px 22px` where the original took `padding: 11px`, and `font-size: 14px` below `$small-screen` where the original took 16px. |
 | `bar a "EIDETUS" { padding-right } @375-1366` | The logo is a `.button` link in the pack `Header`; the buttons pack's `.button` takes `padding: 11px 22px` where the original took `padding: 11px`. |
 | `bar a "EIDETUS" { padding-left } @375-1366` | As above. |
 | `bar a "EIDETUS" { text-transform } @375-1366` | The logo is uppercase (owner, 2026-12-14). |
+| `bar a "EIDETUS" { font-family } @375-1366` | The logo is set in the brand font EIDETUS P22 Sting, loaded from `public/app/fonts` (owner, 2026-12-26). |
 | `bar a "EIDETUS" { box } @375-1366` | The padding and the uppercase widen the logo link from 106px to 128px. |
+| `#fonts { loaded } @375-1366` | The brand font EIDETUS P22 Sting loads for the header logo and the h1 (owner, 2026-12-26). |
 
 ## 1.1 Layout
 
@@ -89,7 +91,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Translucent tones | `$inset-shadow`, `$text-shadow-soft`, `$text-shadow-button` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
-| Fonts | `$font-family`: the system stack `-apple-system`, `BlinkMacSystemFont`, `'Segoe UI'`, `'Roboto'`, `'Oxygen'`, `'Ubuntu'`, `'Cantarell'`, `'Fira Sans'`, `'Droid Sans'`, `'Helvetica Neue'`, `sans-serif`; `$default-font` `sans-serif`; `$heading-font` `Georgia, 'Times New Roman', serif` |
+| Fonts | `$font-family`: the system stack `-apple-system`, `BlinkMacSystemFont`, `'Segoe UI'`, `'Roboto'`, `'Oxygen'`, `'Ubuntu'`, `'Cantarell'`, `'Fira Sans'`, `'Droid Sans'`, `'Helvetica Neue'`, `sans-serif`; `$default-font` `sans-serif`; `$heading-font` `Georgia, 'Times New Roman', serif`; `$brand-font` `'EIDETUS P22 Sting', sans-serif` (header logo and h1) |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px |
 | Controls | `$nav-toggle-size` 28px |
@@ -228,7 +230,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 
 | Partial | Classes | Appearance |
 |---|---|---|
-| `_typography` | element rules | Themed |
+| `_typography` | element rules, `.header-logo` | Themed |
 | `_page` | `.main-container`, `.content`, `.content--page`, `.page-lead` | Brand gradient |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
 | `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
