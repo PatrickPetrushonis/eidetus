@@ -12,7 +12,10 @@
   }
 }
 
+// The cover keeps its own height: a flex item stretches to the height of the row by default,
+// which would skew the image beside the text.
 .reading-order__cover {
+  align-self: flex-start;
   border-radius: 6px;
   display: block;
   flex: none;
