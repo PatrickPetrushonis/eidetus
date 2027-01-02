@@ -26,7 +26,7 @@ export const RELEASES: readonly Release[] = [
     title: 'Eidetus: Fracture',
     summary:
       'Lily and Luce, psypher twins raised in the ruins of Rutsubo, enroll in the Atelier, an academy in the floating city of Arkadia. They train in the twelve affinities, each a way of turning memory into power, but what they truly seek is to understand the bond they’ve shared since childhood, a link that lets each feel what the other feels.',
-    note: 'Published in serial.',
+    note: null,
     releaseDate: '2027-01-01T17:00:00Z',
     readUrl: 'https://patrickpetrushonis.com/volumes/1/',
     listed: true,
