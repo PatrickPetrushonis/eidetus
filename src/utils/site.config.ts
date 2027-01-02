@@ -5,4 +5,4 @@
 // the home page shows the under-construction notice, every other route shows the not-found page
 // and the header has no menu. vite.config.ts reads the same variable to decide whether to write
 // the per-route pages.
-export const SITE_LIVE = import.meta.env.VITE_SITE_LIVE === 'false';
+export const SITE_LIVE = import.meta.env.VITE_SITE_LIVE === 'true';
